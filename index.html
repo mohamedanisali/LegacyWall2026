@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Legacy Wall 🌿 — Class of 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Syne:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ═══════════════════════════════════════
+       TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --sage:      #6d9f7f;
+      --sage-lt:   #9dc4b0;
+      --sage-pale: #e8f2ec;
+      --sky:       #5a8fba;
+      --sky-lt:    #a3c4de;
+      --sky-pale:  #e5eff7;
+      --cream:     #f8f6f1;
+      --parchment: #ede9e0;
+      --stone:     #d8d3c8;
+      --ink:       #1e2420;
+      --ink-soft:  #3d4540;
+      --muted:     #7a8480;
+      --white:     #ffffff;
+      --error:     #c0392b;
+      --success:   #27ae60;
+
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+
+      --shadow-sm: 0 2px 12px rgba(30,36,32,.06);
+      --shadow-md: 0 6px 28px rgba(30,36,32,.1);
+      --shadow-lg: 0 16px 56px rgba(30,36,32,.14);
+
+      --ease-spring: cubic-bezier(.34,1.56,.64,1);
+      --ease-out:    cubic-bezier(.16,1,.3,1);
+    }
+
+    /* ═══════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════
+       AMBIENT BACKGROUND
+    ═══════════════════════════════════════ */
+    .ambient {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .18;
+      animation: float linear infinite alternate;
+    }
+    .orb-1 { width:500px;height:500px;background:var(--sage);  top:-150px;left:-150px; animation-duration:18s; }
+    .orb-2 { width:380px;height:380px;background:var(--sky);   bottom:-100px;right:-100px; animation-duration:14s;animation-delay:-7s; }
+    .orb-3 { width:250px;height:250px;background:var(--sage-lt);top:40%;left:45%; animation-duration:22s;animation-delay:-11s; }
+    @keyframes float { to { transform: translate(60px,40px) scale(1.1); } }
+
+    /* ═══════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════ */
+    .page {
+      display: none;
+      position: relative; z-index: 1;
+      min-height: 100vh;
+    }
+    .page.active { display: block; }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* ═══════════════════════════════════════
+       SETUP BANNER (shown until configured)
+    ═══════════════════════════════════════ */
+    #setup-banner {
+      background: linear-gradient(135deg,#fff3cd,#fdeeba);
+      border: 2px solid #f0c040;
+      border-radius: var(--r-md);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      font-size: .88rem;
+      line-height: 1.6;
+      color: #7a5c00;
+      display: none;
+    }
+    #setup-banner.show { display: block; }
+    #setup-banner strong { color: #5a4200; }
+    #setup-banner code {
+      background: rgba(0,0,0,.07);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: .82rem;
+    }
+
+    /* ═══════════════════════════════════════
+       BACK LINK
+    ═══════════════════════════════════════ */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--muted); font-size: .88rem; font-weight: 400;
+      text-decoration: none; margin-bottom: 28px;
+      transition: color .2s, gap .2s;
+    }
+    .back-link:hover { color: var(--sage); gap: 10px; }
+
+    /* ═══════════════════════════════════════
+       TYPOGRAPHY
+    ═══════════════════════════════════════ */
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 9vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+    }
+    .display em { font-style: italic; color: var(--sage); }
+    .label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .body-sm { font-size: .88rem; line-height: 1.65; color: var(--muted); }
+
+    /* ═══════════════════════════════════════
+       CARDS
+    ═══════════════════════════════════════ */
+    .card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .card + .card { margin-top: 14px; }
+
+    /* ═══════════════════════════════════════
+       INPUTS
+    ═══════════════════════════════════════ */
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--parchment);
+      border-radius: var(--r-sm);
+      font-family: 'Syne', sans-serif;
+      font-size: .95rem;
+      color: var(--ink);
+      background: var(--cream);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      appearance: none;
+    }
+    .input:focus {
+      border-color: var(--sage);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(109,159,127,.12);
+    }
+    .input::placeholder { color: var(--stone); }
+    textarea.input { resize: vertical; min-height: 130px; line-height: 1.65; }
+    .input.code { text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: 1.05rem; }
+
+    /* char count */
+    .char-row { display: flex; justify-content: flex-end; margin-top: 6px; }
+    .char-count { font-size: .75rem; color: var(--muted); }
+    .char-count.warn { color: #e07b3f; }
+
+    /* ═══════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px;
+      border: none; border-radius: var(--r-sm);
+      font-family: 'Syne', sans-serif; font-size: .92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: opacity .2s, transform .18s var(--ease-out), box-shadow .2s;
+      letter-spacing: .03em;
+    }
+    .btn:hover  { opacity: .88; transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .btn-full { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sage), var(--sky));
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(109,159,127,.35);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 28px rgba(109,159,127,.45); }
+
+    .btn-ghost {
+      background: var(--parchment);
+      color: var(--ink-soft);
+    }
+    .btn-ghost:hover { background: var(--stone); }
+
+    .btn-sage-outline {
+      background: transparent;
+      border: 2px solid var(--sage-lt);
+      color: var(--sage);
+    }
+
+    /* ═══════════════════════════════════════
+       ALERTS
+    ═══════════════════════════════════════ */
+    .alert {
+      padding: 12px 16px;
+      border-radius: var(--r-sm);
+      font-size: .87rem;
+      line-height: 1.5;
+      margin-top: 12px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error { background: #fef2f2; color: var(--error); border-left: 3px solid var(--error); }
+    .alert-success { background: #f0faf4; color: var(--success); border-left: 3px solid var(--success); }
+
+    /* ═══════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.82); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .anim-up  { animation: fadeUp .65s var(--ease-out) both; }
+    .anim-pop { animation: popIn  .55s var(--ease-spring) both; }
+    .delay-1 { animation-delay: .08s; }
+    .delay-2 { animation-delay: .16s; }
+    .delay-3 { animation-delay: .24s; }
+    .delay-4 { animation-delay: .32s; }
+
+    /* ═══════════════════════════════════════
+       ── PAGE 1: LANDING ──
+    ═══════════════════════════════════════ */
+    .hero-header {
+      padding: 52px 0 44px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage-pale);
+      color: var(--sage);
+      border-radius: 20px; padding: 7px 16px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+    .hero-sub {
+      font-size: .97rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* search */
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 1rem; pointer-events: none; }
+    #search-input { padding-left: 44px; }
+
+    #search-results { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 4px; }
+
+    .result-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+      background: var(--cream);
+      border: 1.5px solid transparent;
+      border-radius: var(--r-sm);
+      cursor: pointer; text-decoration: none; color: var(--ink);
+      transition: border-color .2s, transform .15s, box-shadow .2s;
+      animation: fadeUp .25s var(--ease-out) both;
+    }
+    .result-item:hover { border-color: var(--sage-lt); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .result-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg,var(--sage-lt),var(--sky-lt)); flex-shrink: 0; }
+    .result-name { font-weight: 700; font-size: .92rem; }
+    .result-code { font-size: .75rem; color: var(--muted); margin-top: 1px; }
+    .result-arrow { margin-left: auto; color: var(--sage); font-size: 1.1rem; }
+
+    .no-results { text-align: center; padding: 20px 0; color: var(--muted); font-size: .88rem; }
+
+    /* divider */
+    .or-divider {
+      display: flex; align-items: center; gap: 14px;
+      margin: 24px 0;
+      color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+    }
+    .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--parchment); }
+
+    .code-row { display: flex; gap: 10px; }
+    .code-row .input { flex: 1; }
+
+    /* skeleton */
+    .skel { background: linear-gradient(90deg,var(--parchment) 25%,var(--cream) 50%,var(--parchment) 75%); background-size: 200%; animation: shimmer 1.2s infinite; border-radius: var(--r-sm); height: 58px; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ═══════════════════════════════════════
+       ── PAGE 2: WRITE ──
+    ═══════════════════════════════════════ */
+    .recipient-band {
+      display: flex; align-items: center; gap: 16px;
+      background: linear-gradient(135deg, var(--sage), var(--sky));
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .rec-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,.2); border: 2.5px solid rgba(255,255,255,.5); flex-shrink: 0; }
+    .rec-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+    .rec-sub  { font-size: .82rem; opacity: .8; margin-top: 4px; }
+
+    /* emoji strip */
+    .emoji-strip { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .emoji-btn {
+      background: var(--parchment); border: none; border-radius: 8px;
+      padding: 6px 10px; font-size: 1.05rem; cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+    .emoji-btn:hover { background: var(--sage-pale); transform: scale(1.18); }
+
+    /* privacy note */
+    .privacy-note {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--sage-pale);
+      border-left: 3px solid var(--sage);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 12px 14px;
+      font-size: .82rem; color: var(--muted); line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* ═══════════════════════════════════════
+       ── PAGE 3: SUCCESS ──
+    ═══════════════════════════════════════ */
+    #page-success {
+      display: none;
+      align-items: center; justify-content: center;
+      min-height: 100vh;
+    }
+    #page-success.active { display: flex; }
+
+    .success-card {
+      background: var(--white);
+      border-radius: var(--r-xl);
+      padding: 52px 36px;
+      max-width: 400px;
+      width: calc(100% - 32px);
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .success-ring {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sky));
+      margin: 0 auto 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px;
+      box-shadow: 0 14px 44px rgba(90,143,186,.35);
+    }
+    .success-title { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; margin-bottom: 14px; }
+    .success-msg   { color: var(--muted); font-size: .95rem; line-height: 1.65; margin-bottom: 32px; }
+    .success-name  { color: var(--sage); font-weight: 700; }
+
+    .quote-box {
+      background: var(--sage-pale);
+      border-left: 3px solid var(--sage);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 14px 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      text-align: left;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    /* confetti canvas */
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+
+    /* ═══════════════════════════════════════
+       ── PAGE 4: WALL ──
+    ═══════════════════════════════════════ */
+    .wall-hero {
+      background: linear-gradient(135deg, var(--sage), var(--sky));
+      border-radius: var(--r-xl);
+      padding: 36px 28px;
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 20px;
+      position: relative; overflow: hidden;
+    }
+    .wall-hero::after {
+      content: '🌿';
+      position: absolute; font-size: 130px; opacity: .1;
+      bottom: -20px; right: -20px; transform: rotate(-20deg);
+    }
+    .wall-hero-avatar { width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,.5); object-fit: cover; background: rgba(255,255,255,.2); margin-bottom: 16px; }
+    .wall-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; }
+    .wall-hero p  { opacity: .82; font-size: .88rem; margin-top: 6px; }
+    .wall-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.2); border-radius: 20px; padding: 6px 14px; font-size: .78rem; margin-top: 14px; }
+
+    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: var(--white); border-radius: var(--r-md); padding: 20px; text-align: center; box-shadow: var(--shadow-sm); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--sage); }
+    .stat-lbl { font-size: .75rem; color: var(--muted); margin-top: 4px; }
+
+    .section-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+
+    .msg-card {
+      background: var(--white);
+      border-radius: var(--r-md);
+      padding: 22px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      border-left: 3px solid var(--sage-lt);
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .4s var(--ease-out) both;
+    }
+    .msg-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .msg-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+    .msg-sender { font-weight: 700; font-size: .9rem; }
+    .msg-time   { font-size: .72rem; color: var(--muted); }
+    .msg-body   { font-size: .93rem; line-height: 1.7; color: var(--ink-soft); }
+
+    .empty-state { text-align: center; padding: 52px 20px; color: var(--muted); }
+    .empty-icon { font-size: 52px; margin-bottom: 14px; }
+    .empty-state h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
+
+    .share-card {
+      background: linear-gradient(135deg, var(--sage-pale), var(--sky-pale));
+      border: 1.5px dashed var(--sage-lt);
+      border-radius: var(--r-md);
+      padding: 24px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .share-card p { font-size: .88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    .copy-feedback { font-size: .8rem; color: var(--sage); margin-top: 10px; min-height: 18px; }
+
+    /* ═══════════════════════════════════════
+       LOADING OVERLAY
+    ═══════════════════════════════════════ */
+    #loading {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 14px;
+      transition: opacity .4s;
+    }
+    #loading.fade { opacity: 0; pointer-events: none; }
+    .spinner { width: 40px; height: 40px; border: 3px solid var(--stone); border-top-color: var(--sage); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: .88rem; color: var(--muted); }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 420px) {
+      .code-row { flex-direction: column; }
+      .success-card { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     AMBIENT BACKGROUND
+════════════════════════════════════════════ -->
+<div class="ambient">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     LOADING
+════════════════════════════════════════════ -->
+<div id="loading">
+  <div class="spinner"></div>
+  <p class="loading-text">Loading Legacy Wall…</p>
+</div>
+
+<!-- ════════════════════════════════════════════
+     CONFETTI CANVAS
+════════════════════════════════════════════ -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ════════════════════════════════════════════
+     PAGE 1 — LANDING
+════════════════════════════════════════════ -->
+<div id="page-home" class="page">
+  <div class="wrap">
+
+    <div id="setup-banner">
+      ⚙️ <strong>Setup required:</strong> Open this file in a text editor and replace
+      <code>YOUR_SUPABASE_URL</code> and <code>YOUR_SUPABASE_ANON_KEY</code> with your
+      Supabase project credentials. See the README for step-by-step instructions.
+    </div>
+
+    <header class="hero-header">
+      <div class="anim-up">
+        <div class="hero-badge"><span class="dot"></span> Class of 2026</div>
+      </div>
+      <h1 class="display anim-up delay-1">The <em>Legacy</em><br/>Wall</h1>
+      <p class="hero-sub anim-up delay-2">Leave a memory for someone you'll carry with you — long after graduation day 🌿</p>
+    </header>
+
+    <div class="card anim-up delay-2">
+      <div class="label" style="margin-bottom:16px">Find a classmate</div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="input" id="search-input" type="text" placeholder="Search by name…" autocomplete="off" aria-label="Search students"/>
+      </div>
+      <div id="search-results"></div>
+
+      <div class="or-divider">or enter code directly</div>
+
+      <div class="code-row">
+        <input class="input code" id="code-input" type="text" placeholder="K101" maxlength="10" aria-label="Student code"/>
+        <button class="btn btn-primary" onclick="goByCode()" style="white-space:nowrap">Go →</button>
+      </div>
+      <div class="alert alert-error" id="code-error"></div>
+    </div>
+
+    <p class="body-sm anim-up delay-4" style="text-align:center;margin-top:28px">
+      Already received messages?
+      <a href="#" onclick="goToWall(); return false;" style="color:var(--sage);font-weight:700;text-decoration:none">View your wall →</a>
+    </p>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 2 — WRITE A MEMORY
+════════════════════════════════════════════ -->
+<div id="page-write" class="page">
+  <div class="wrap">
+    <a class="back-link" href="#" onclick="showPage('home'); return false;">← Back</a>
+
+    <div class="recipient-band anim-pop" id="recipient-band">
+      <img class="rec-avatar" id="rec-avatar" src="" alt=""/>
+      <div>
+        <div class="rec-name" id="rec-name">—</div>
+        <div class="rec-sub" id="rec-sub">Class of 2026</div>
+      </div>
+    </div>
+
+    <div class="card anim-up delay-1">
+      <div class="privacy-note">
+        🔒 Only <strong id="private-name">your classmate</strong> can read this.
+        Messages are filtered for respectful content.
+      </div>
+
+      <div class="field">
+        <label>Your name (optional)</label>
+        <input class="input" id="sender-name" type="text" placeholder="Your name, or leave blank to be anonymous" maxlength="80"/>
+      </div>
+
+      <div class="field">
+        <label>Your message ✍️</label>
+        <textarea class="input" id="msg-content" placeholder="A memory, a wish, an inside joke… something they'll smile at years from now 💚" maxlength="1000"></textarea>
+        <div class="char-row"><span class="char-count" id="char-count">0 / 1000</span></div>
+        <div class="emoji-strip" id="emoji-strip"></div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="submit-btn" onclick="submitMessage()">
+        Send Memory 💌
+      </button>
+      <div class="alert alert-error" id="submit-error"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 3 — SUCCESS
+════════════════════════════════════════════ -->
+<div id="page-success" class="page">
+  <div class="success-card anim-pop">
+    <div class="success-ring">💌</div>
+    <h2 class="success-title">Memory sent!</h2>
+    <p class="success-msg">
+      Your message is safely stored for
+      <span class="success-name" id="success-name">your classmate</span>.
+      They'll read it and smile — promise 🌿
+    </p>
+    <div class="quote-box">
+      "The best things in life aren't things — they're the memories we carry together."
+    </div>
+    <div class="btn-stack">
+      <button class="btn btn-primary" onclick="showPage('home')">✍️ Write to someone else</button>
+      <button class="btn btn-ghost" onclick="showPage('home')">← Back to home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PAGE 4 — MY WALL
+════════════════════════════════════════════ -->
+<div id="page-wall" class="page">
+  <div class="wrap">
+    <a class="back-link" href="#" onclick="showPage('home'); return false;">← Home</a>
+
+    <div class="wall-hero anim-pop">
+      <img class="wall-hero-avatar" id="wall-avatar" src="" alt=""/>
+      <h1 id="wall-name">Your Wall</h1>
+      <p>Your private memory wall</p>
+      <div class="wall-badge">🔒 Private · Class of 2026</div>
+    </div>
+
+    <div class="stats-row anim-up delay-1">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">—</div>
+        <div class="stat-lbl">Memories received</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-named">—</div>
+        <div class="stat-lbl">Named senders</div>
+      </div>
+    </div>
+
+    <div class="anim-up delay-2">
+      <div class="section-label" id="wall-section-label"></div>
+      <div id="wall-messages"></div>
+    </div>
+
+    <div class="share-card anim-up delay-3">
+      <p>🔗 Share your link — classmates need your code to write to you</p>
+      <button class="btn btn-sage-outline" onclick="copyMyLink()">Copy my link 📋</button>
+      <div class="copy-feedback" id="copy-feedback"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     WALL CODE PROMPT (modal-like overlay)
+════════════════════════════════════════════ -->
+<div id="wall-prompt" style="display:none;position:fixed;inset:0;z-index:150;background:rgba(30,36,32,.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;">
+  <div class="card anim-pop" style="max-width:360px;width:100%;text-align:center;">
+    <div style="font-size:2rem;margin-bottom:16px">🔑</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:8px">Enter your code</h3>
+    <p class="body-sm" style="margin-bottom:20px">Type your unique access code to see your private wall.</p>
+    <input class="input code" id="wall-code-input" type="text" placeholder="e.g. K101" maxlength="10" style="text-align:center;margin-bottom:12px"/>
+    <div class="alert alert-error" id="wall-code-error"></div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-ghost" style="flex:1" onclick="hideWallPrompt()">Cancel</button>
+      <button class="btn btn-primary" style="flex:1" onclick="confirmWallCode()">View Wall →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   ██████ CONFIG — REPLACE THESE TWO VALUES ████████████████████
+══════════════════════════════════════════════════════════════ */
+const SUPABASE_URL     = 'https://ipjuygahrjtxdnhkkjph.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlwanV5Z2Focmp0eGRuaGtranBoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1MDI0ODcsImV4cCI6MjA5MTA3ODQ4N30.uT2m2TM3cGykRGHG3EWc2Z6VrRg6OWndfHYemMPKIT0';
+/* ══════════════════════════════════════════════════════════════ */
+
+const IS_CONFIGURED = !SUPABASE_URL.includes('YOUR_');
+
+/* ── Supabase thin client ─────────────────────────────────── */
+const sb = {
+  headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+  async get(table, params='') {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, { headers: this.headers });
+    if (!r.ok) throw new Error(await r.text());
+    return r.json();
+  },
+  async post(table, body) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, { method:'POST', headers: this.headers, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(await r.text());
+    return r.json();
+  }
+};
+
+/* ── Content filter ───────────────────────────────────────── */
+const BAD = new Set(['hate','stupid','idiot','loser','ugly','dumb','trash','weskh','wehesh','khara','ta7an','manyak','sharmouta']);
+function isClean(txt) {
+  const w = txt.toLowerCase();
+  for (const b of BAD) if (new RegExp(`\\b${b}\\b`).test(w)) return false;
+  return true;
+}
+
+/* ── Emoji strip ──────────────────────────────────────────── */
+const EMOJIS = ['💚','🎓','✨','🔥','🌿','🤝','❤️','😂','🙏','🏆','🌟','🫶'];
+document.getElementById('emoji-strip').innerHTML =
+  EMOJIS.map(e => `<button class="emoji-btn" onclick="addEmoji('${e}')" type="button">${e}</button>`).join('');
+
+function addEmoji(e) {
+  const ta = document.getElementById('msg-content');
+  const p  = ta.selectionStart, v = ta.value;
+  ta.value = v.slice(0,p)+e+v.slice(p);
+  ta.dispatchEvent(new Event('input'));
+  ta.focus(); ta.selectionStart = ta.selectionEnd = p+e.length;
+}
+
+/* ── Char counter ─────────────────────────────────────────── */
+document.getElementById('msg-content').addEventListener('input', function() {
+  const n = this.value.length;
+  const el = document.getElementById('char-count');
+  el.textContent = `${n} / 1000`;
+  el.classList.toggle('warn', n > 850);
+});
+
+/* ── Page router ──────────────────────────────────────────── */
+let currentPage = 'home';
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(`page-${name}`);
+  if (el) el.classList.add('active');
+  currentPage = name;
+  window.scrollTo(0,0);
+}
+
+/* ── Setup banner ─────────────────────────────────────────── */
+if (!IS_CONFIGURED) document.getElementById('setup-banner').classList.add('show');
+
+/* ── Loading screen ───────────────────────────────────────── */
+window.addEventListener('load', () => {
+  showPage('home');
+  setTimeout(() => {
+    const ld = document.getElementById('loading');
+    ld.classList.add('fade');
+    setTimeout(() => ld.remove(), 400);
+  }, 600);
+});
+
+/* ══════════════════════════════════════════════════════════════
+   SEARCH
+══════════════════════════════════════════════════════════════ */
+let debounce;
+document.getElementById('search-input').addEventListener('input', function() {
+  clearTimeout(debounce);
+  const q = this.value.trim();
+  const el = document.getElementById('search-results');
+  if (q.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="skel"></div>';
+  debounce = setTimeout(() => fetchStudents(q), 300);
+});
+
+async function fetchStudents(q) {
+  const el = document.getElementById('search-results');
+  if (!IS_CONFIGURED) {
+    el.innerHTML = demoStudents(q);
+    return;
+  }
+  try {
+    const data = await sb.get('students', `name=ilike.*${encodeURIComponent(q)}*&select=name,access_code,image_url&limit=10`);
+    if (!data.length) { el.innerHTML = '<p class="no-results">No classmates found 🤔</p>'; return; }
+    el.innerHTML = data.map((s,i) => resultHTML(s,i)).join('');
+  } catch (err) {
+    const msg = (err && err.message) ? err.message : String(err);
+    el.innerHTML = `<p class="no-results">Connection error. ${escHtml(msg)}</p>`;
+  }
+}
+
+function demoStudents(q) {
+  const demo = [
+    {name:'Ahmed Hassan',access_code:'K101',image_url:''},
+    {name:'Sara Mohamed',access_code:'Z205',image_url:''},
+    {name:'Omar Khaled', access_code:'M312',image_url:''},
+    {name:'Nour Youssef',access_code:'F419',image_url:''},
+    {name:'Layla Ibrahim',access_code:'B520',image_url:''},
+  ].filter(s => s.name.toLowerCase().includes(q.toLowerCase()));
+  if (!demo.length) return '<p class="no-results">No classmates found 🤔</p>';
+  return demo.map((s,i) => resultHTML(s,i)).join('');
+}
+
+function resultHTML(s, i) {
+  const av = s.image_url || avatarSvg(s.name);
+  return `<a class="result-item" href="#" onclick="openWritePage('${s.access_code}');return false;" style="animation-delay:${i*0.05}s">
+    <img class="result-avatar" src="${av}" alt="${s.name}" onerror="this.src='${avatarSvg(s.name)}'"/>
+    <div><div class="result-name">${s.name}</div><div class="result-code">Code: ${s.access_code}</div></div>
+    <span class="result-arrow">→</span>
+  </a>`;
+}
+
+function avatarSvg(name) {
+  const init = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#9dc4b0"/><text x="40" y="52" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="28" fill="white">${init}</text></svg>`)}`;
+}
+
+/* ── Go by code ───────────────────────────────────────────── */
+async function goByCode() {
+  const code  = document.getElementById('code-input').value.trim().toUpperCase();
+  const errEl = document.getElementById('code-error');
+  errEl.classList.remove('show');
+  if (!code) { showAlert(errEl, 'Please enter a code.'); return; }
+  await openWritePage(code);
+}
+document.getElementById('code-input').addEventListener('keydown', e => { if (e.key==='Enter') goByCode(); });
+
+/* ══════════════════════════════════════════════════════════════
+   WRITE PAGE
+══════════════════════════════════════════════════════════════ */
+let currentStudent = null;
+
+async function openWritePage(code) {
+  const errEl = document.getElementById('code-error');
+  errEl.classList.remove('show');
+  showLoading(true);
+
+  try {
+    let student;
+    if (!IS_CONFIGURED) {
+      // demo mode
+      const demos = {K101:{name:'Ahmed Hassan',access_code:'K101',image_url:''}, Z205:{name:'Sara Mohamed',access_code:'Z205',image_url:''}, M312:{name:'Omar Khaled',access_code:'M312',image_url:''}, F419:{name:'Nour Youssef',access_code:'F419',image_url:''}, B520:{name:'Layla Ibrahim',access_code:'B520',image_url:''}};
+      student = demos[code.toUpperCase()];
+    } else {
+      const data = await sb.get('students', `access_code=eq.${encodeURIComponent(code)}&select=*&limit=1`);
+      student = data[0];
+    }
+
+    if (!student) { showAlert(errEl, 'Code not found. Double-check with your classmate.'); showLoading(false); return; }
+
+    currentStudent = student;
+    const av = student.image_url || avatarSvg(student.name);
+    document.getElementById('rec-avatar').src = av;
+    document.getElementById('rec-name').textContent = student.name;
+    document.getElementById('private-name').textContent = student.name;
+    document.getElementById('sender-name').value = '';
+    document.getElementById('msg-content').value = '';
+    document.getElementById('char-count').textContent = '0 / 1000';
+    document.getElementById('submit-error').classList.remove('show');
+
+    showLoading(false);
+    showPage('write');
+  } catch (err) {
+    const msg = (err && err.message) ? err.message : String(err);
+    showAlert(errEl, `Connection error. ${msg}`);
+    showLoading(false);
+  }
+}
+
+/* ── Submit message ───────────────────────────────────────── */
+async function submitMessage() {
+  if (!currentStudent) return;
+  const content     = document.getElementById('msg-content').value.trim();
+  const sender_name = document.getElementById('sender-name').value.trim();
+  const errEl       = document.getElementById('submit-error');
+  const btn         = document.getElementById('submit-btn');
+
+  errEl.classList.remove('show');
+
+  if (content.length < 5) { showAlert(errEl, 'Please write at least a few words 🙏'); return; }
+  if (!isClean(content))  { showAlert(errEl, 'Your message contains inappropriate language. Please revise it.'); return; }
+
+  btn.disabled = true; btn.textContent = 'Sending…';
+
+  try {
+    if (IS_CONFIGURED) {
+      // Look up student id
+      const [s] = await sb.get('students', `access_code=eq.${encodeURIComponent(currentStudent.access_code)}&select=id&limit=1`);
+      await sb.post('messages', { content, sender_name: sender_name||'Anonymous', recipient_id: s.id });
+    }
+
+    document.getElementById('success-name').textContent = currentStudent.name;
+    btn.disabled = false; btn.textContent = 'Send Memory 💌';
+    showPage('success');
+    launchConfetti();
+  } catch (err) {
+    showAlert(errEl, 'Failed to send. Please try again.');
+    btn.disabled = false; btn.textContent = 'Send Memory 💌';
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   WALL
+══════════════════════════════════════════════════════════════ */
+let wallPromptVisible = false;
+
+function goToWall() {
+  document.getElementById('wall-prompt').style.display = 'flex';
+  wallPromptVisible = true;
+  setTimeout(() => document.getElementById('wall-code-input').focus(), 50);
+}
+function hideWallPrompt() {
+  document.getElementById('wall-prompt').style.display = 'none';
+  wallPromptVisible = false;
+  document.getElementById('wall-code-error').classList.remove('show');
+}
+document.getElementById('wall-code-input').addEventListener('keydown', e => { if (e.key==='Enter') confirmWallCode(); });
+
+async function confirmWallCode() {
+  const code  = document.getElementById('wall-code-input').value.trim().toUpperCase();
+  const errEl = document.getElementById('wall-code-error');
+  errEl.classList.remove('show');
+  if (!code) { showAlert(errEl,'Enter your code.'); return; }
+
+  showLoading(true); hideWallPrompt();
+
+  try {
+    let student, messages;
+
+    if (!IS_CONFIGURED) {
+      student  = { id:1, name:'Demo Student', access_code:code, image_url:'' };
+      messages = [
+        { content:'You are literally the funniest person in our class, never change! 😂', sender_name:'Ahmed', created_at: new Date().toISOString() },
+        { content:'Thank you for always being there during exam season. True friend 🙏', sender_name:'Sara',  created_at: new Date().toISOString() },
+      ];
+    } else {
+      const [s] = await sb.get('students', `access_code=eq.${encodeURIComponent(code)}&select=*&limit=1`);
+      if (!s) { showLoading(false); showAlert(document.getElementById('code-error'),'Code not found.'); showPage('home'); return; }
+      student  = s;
+      messages = await sb.get('messages', `recipient_id=eq.${s.id}&order=created_at.desc&select=*`);
+    }
+
+    // Render wall
+    const av = student.image_url || avatarSvg(student.name);
+    document.getElementById('wall-avatar').src = av;
+    document.getElementById('wall-name').textContent = student.name;
+    document.getElementById('stat-total').textContent = messages.length;
+    document.getElementById('stat-named').textContent = messages.filter(m => m.sender_name && m.sender_name !== 'Anonymous').length;
+
+    const wallEl = document.getElementById('wall-messages');
+    const lblEl  = document.getElementById('wall-section-label');
+
+    if (messages.length === 0) {
+      lblEl.textContent = '';
+      wallEl.innerHTML = `<div class="empty-state"><div class="empty-icon">🌱</div><h3>No memories yet</h3><p>Share your code so classmates can leave you messages.</p></div>`;
+    } else {
+      lblEl.textContent = `💌 Your memories (${messages.length})`;
+      wallEl.innerHTML = messages.map((m,i) => `
+        <div class="msg-card" style="animation-delay:${i*0.06}s">
+          <div class="msg-header">
+            <span class="msg-sender">${m.sender_name || 'Anonymous 🌿'}</span>
+            <span class="msg-time">${formatDate(m.created_at)}</span>
+          </div>
+          <div class="msg-body">${escHtml(m.content)}</div>
+        </div>`).join('');
+    }
+
+    currentStudent = student;
+    showLoading(false);
+    showPage('wall');
+  } catch (err) {
+    showLoading(false);
+    const msg = (err && err.message) ? err.message : String(err);
+    alert(`Error loading wall. ${msg}`);
+  }
+}
+
+let currentWallCode = '';
+function copyMyLink() {
+  if (!currentStudent) return;
+  const url = `${location.href.split('?')[0]}?code=${currentStudent.access_code}`;
+  navigator.clipboard.writeText(url).then(() => {
+    const fb = document.getElementById('copy-feedback');
+    fb.textContent = 'Copied! Share it with your class 🎉';
+    setTimeout(()=>fb.textContent='', 3000);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DEEP LINK  — ?code=K101  or  ?wall=K101
+══════════════════════════════════════════════════════════════ */
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code') || params.get('write');
+  const wall = params.get('wall');
+  if (wall) {
+    document.getElementById('wall-code-input').value = wall;
+    setTimeout(confirmWallCode, 700);
+  } else if (code) {
+    setTimeout(() => openWritePage(code), 700);
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════════════════════════════ */
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx    = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const COLORS = ['#6d9f7f','#5a8fba','#9dc4b0','#a3c4de','#f4c96b','#e88c7d','#c5a8d4'];
+  const pieces = Array.from({length:120}, () => ({
+    x:   Math.random()*canvas.width,
+    y:   -10 - Math.random()*200,
+    r:   4 + Math.random()*6,
+    d:   2.5 + Math.random()*2,
+    c:   COLORS[Math.floor(Math.random()*COLORS.length)],
+    a:   Math.random()*360,
+    spin: (Math.random()-.5)*6
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.a * Math.PI/180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.5);
+      ctx.restore();
+      p.y  += p.d;
+      p.a  += p.spin;
+      p.x  += Math.sin(frame/30 + p.d) * 0.8;
+    });
+    frame++;
+    if (frame < 220) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════════════════ */
+function showLoading(v) {
+  const old = document.getElementById('loading-overlay');
+  if (v) {
+    if (old) return;
+    const d = document.createElement('div');
+    d.id = 'loading-overlay';
+    d.style.cssText = 'position:fixed;inset:0;z-index:180;background:rgba(248,246,241,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;';
+    d.innerHTML = '<div class="spinner"></div>';
+    document.body.appendChild(d);
+  } else {
+    if (old) old.remove();
+  }
+}
+
+function showAlert(el, msg) {
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+function formatDate(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');
+}
+</script>
+
+</body>
+</html>
