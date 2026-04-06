@@ -493,6 +493,44 @@
     .loading-text { font-size: .88rem; color: var(--muted); }
 
     /* ═══════════════════════════════════════
+       WALL AUTH (glass popup)
+    ═══════════════════════════════════════ */
+    #wall-auth-modal {
+      display: none;
+      position: fixed; inset: 0; z-index: 155;
+      align-items: center; justify-content: center;
+      padding: 20px;
+      background: rgba(30, 36, 32, .45);
+      backdrop-filter: blur(8px);
+    }
+    #wall-auth-modal.show { display: flex; }
+    .wall-auth-glass {
+      max-width: 400px; width: 100%;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: var(--r-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(109, 159, 127, .08) inset;
+      text-align: center;
+    }
+    #wall-auth-modal[dir="rtl"] .body-sm { direction: rtl; text-align: center; }
+    .wall-auth-icon { font-size: 2rem; margin-bottom: 14px; }
+    .wall-auth-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .wall-auth-sub { font-size: .86rem; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+    .wall-auth-fields { text-align: left; }
+    #wall-auth-modal[dir="rtl"] .wall-auth-fields { text-align: right; }
+    .wall-auth-fields .field { margin-bottom: 14px; }
+    .wall-auth-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .wall-auth-actions .btn { flex: 1; }
+
+    /* ═══════════════════════════════════════
        RESPONSIVE
     ═══════════════════════════════════════ */
     @media (max-width: 420px) {
@@ -674,7 +712,7 @@
 <!-- ════════════════════════════════════════════
      WALL CODE PROMPT (modal-like overlay)
 ════════════════════════════════════════════ -->
-<div id="wall-prompt" style="display:none;position:fixed;inset:0;z-index:150;background:rgba(30,36,32,.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;">
+<div id="wall-prompt" style="display:none;position:fixed;inset:0;z-index:150;background:rgba(30,36,32,.5);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;">
   <div class="card anim-pop" style="max-width:360px;width:100%;text-align:center;">
     <div style="font-size:2rem;margin-bottom:16px">🔑</div>
     <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:8px">Enter your code</h3>
@@ -684,6 +722,54 @@
     <div style="display:flex;gap:10px;margin-top:14px">
       <button class="btn btn-ghost" style="flex:1" onclick="hideWallPrompt()">Cancel</button>
       <button class="btn btn-primary" style="flex:1" onclick="confirmWallCode()">View Wall →</button>
+    </div>
+  </div>
+</div>
+
+<!--
+  Supabase — أضف أعمدة حائط الطالب (SQL Editor):
+  alter table public.students add column if not exists is_activated boolean default false;
+  alter table public.students add column if not exists wall_password_hash text;
+  يجب أن تسمح سياسات RLS بـ UPDATE على صف الطالب عند تفعيل كلمة المرور (أو استخدم Edge Function + service role).
+-->
+<div id="wall-auth-modal" dir="rtl" aria-modal="true" role="dialog">
+  <div class="wall-auth-glass anim-pop">
+    <div class="wall-auth-icon" id="wall-auth-icon">🔐</div>
+
+    <div id="wall-auth-activate-panel">
+      <h3 class="wall-auth-title" id="wall-auth-activate-title">أهلاً بك</h3>
+      <p class="wall-auth-sub" id="wall-auth-activate-sub">بما أن هذه أول مرة، عيّن كلمة سر لحماية رسائلك.</p>
+      <div class="wall-auth-fields">
+        <div class="field">
+          <label>كلمة السر الجديدة</label>
+          <input class="input" id="wall-new-password" type="password" autocomplete="new-password" maxlength="128"/>
+        </div>
+        <div class="field">
+          <label>تأكيد كلمة السر</label>
+          <input class="input" id="wall-new-password-2" type="password" autocomplete="new-password" maxlength="128"/>
+        </div>
+      </div>
+      <div class="alert alert-error" id="wall-auth-activate-error"></div>
+      <div class="wall-auth-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeWallAuthModal()">إلغاء</button>
+        <button type="button" class="btn btn-primary" onclick="submitWallActivate()">تفعيل الحساب</button>
+      </div>
+    </div>
+
+    <div id="wall-auth-login-panel" style="display:none">
+      <h3 class="wall-auth-title">مرحباً بعودتك</h3>
+      <p class="wall-auth-sub" id="wall-auth-login-sub">أدخل كلمة السر لعرض رسائلك الخاصة.</p>
+      <div class="wall-auth-fields">
+        <div class="field">
+          <label>كلمة السر</label>
+          <input class="input" id="wall-login-password" type="password" autocomplete="current-password" maxlength="128"/>
+        </div>
+      </div>
+      <div class="alert alert-error" id="wall-auth-login-error"></div>
+      <div class="wall-auth-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeWallAuthModal()">إلغاء</button>
+        <button type="button" class="btn btn-primary" onclick="submitWallLogin()">دخول</button>
+      </div>
     </div>
   </div>
 </div>
@@ -710,6 +796,13 @@ const sb = {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, { method:'POST', headers: this.headers, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(await r.text());
     return r.json();
+  },
+  async patch(table, body, params) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, { method:'PATCH', headers: this.headers, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(await r.text());
+    const t = await r.text();
+    if (!t) return null;
+    try { return JSON.parse(t); } catch { return t; }
   }
 };
 
@@ -908,6 +1001,7 @@ async function submitMessage() {
    WALL
 ══════════════════════════════════════════════════════════════ */
 let wallPromptVisible = false;
+let pendingWallStudent = null;
 
 function goToWall() {
   document.getElementById('wall-prompt').style.display = 'flex';
@@ -921,31 +1015,65 @@ function hideWallPrompt() {
 }
 document.getElementById('wall-code-input').addEventListener('keydown', e => { if (e.key==='Enter') confirmWallCode(); });
 
-async function confirmWallCode() {
-  const code  = document.getElementById('wall-code-input').value.trim().toUpperCase();
-  const errEl = document.getElementById('wall-code-error');
-  errEl.classList.remove('show');
-  if (!code) { showAlert(errEl,'Enter your code.'); return; }
+async function hashWallPassword(plain) {
+  const enc = new TextEncoder().encode(plain);
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
 
-  showLoading(true); hideWallPrompt();
+function needsWallActivation(s) {
+  if (!s) return true;
+  const act = s.is_activated;
+  const isTrue = act === true || act === 'true' || act === 't' || act === 1;
+  const hash = (s.wall_password_hash && String(s.wall_password_hash).trim()) || '';
+  if (!isTrue) return true;
+  if (!hash) return true;
+  return false;
+}
 
+function closeWallAuthModal() {
+  document.getElementById('wall-auth-modal').classList.remove('show');
+  pendingWallStudent = null;
+}
+
+function openWallAuthGate(student) {
+  if (!IS_CONFIGURED) {
+    loadWallMessagesAndShow(student);
+    return;
+  }
+  pendingWallStudent = student;
+  document.getElementById('wall-auth-activate-error').classList.remove('show');
+  document.getElementById('wall-auth-login-error').classList.remove('show');
+  document.getElementById('wall-new-password').value = '';
+  document.getElementById('wall-new-password-2').value = '';
+  document.getElementById('wall-login-password').value = '';
+
+  const activate = needsWallActivation(student);
+  document.getElementById('wall-auth-activate-panel').style.display = activate ? 'block' : 'none';
+  document.getElementById('wall-auth-login-panel').style.display = activate ? 'none' : 'block';
+  document.getElementById('wall-auth-activate-title').textContent = `أهلاً بك يا ${student.name || ''}`;
+  document.getElementById('wall-auth-login-sub').textContent = `يا ${student.name || 'صديقنا'} — أدخل كلمة السر لعرض رسائلك.`;
+
+  document.getElementById('wall-auth-modal').classList.add('show');
+  setTimeout(() => {
+    if (activate) document.getElementById('wall-new-password').focus();
+    else document.getElementById('wall-login-password').focus();
+  }, 50);
+}
+
+async function loadWallMessagesAndShow(student) {
+  showLoading(true);
   try {
-    let student, messages;
-
+    let messages;
     if (!IS_CONFIGURED) {
-      student  = { id:1, name:'Demo Student', access_code:code, image_url:'' };
       messages = [
         { content:'You are literally the funniest person in our class, never change! 😂', sender_name:'Ahmed', created_at: new Date().toISOString() },
         { content:'Thank you for always being there during exam season. True friend 🙏', sender_name:'Sara',  created_at: new Date().toISOString() },
       ];
     } else {
-      const [s] = await sb.get('students', `access_code=eq.${encodeURIComponent(code)}&select=*&limit=1`);
-      if (!s) { showLoading(false); showAlert(document.getElementById('code-error'),'Code not found.'); showPage('home'); return; }
-      student  = s;
-      messages = await sb.get('messages', `recipient_id=eq.${s.id}&order=created_at.desc&select=*`);
+      messages = await sb.get('messages', `recipient_id=eq.${student.id}&order=created_at.desc&select=*`);
     }
 
-    // Render wall
     const av = student.image_url || avatarSvg(student.name);
     document.getElementById('wall-avatar').src = av;
     document.getElementById('wall-name').textContent = student.name;
@@ -980,7 +1108,94 @@ async function confirmWallCode() {
   }
 }
 
-let currentWallCode = '';
+async function confirmWallCode() {
+  const code  = document.getElementById('wall-code-input').value.trim().toUpperCase();
+  const errEl = document.getElementById('wall-code-error');
+  errEl.classList.remove('show');
+  if (!code) { showAlert(errEl,'Enter your code.'); return; }
+
+  hideWallPrompt();
+  showLoading(true);
+
+  try {
+    if (!IS_CONFIGURED) {
+      const student = { id:1, name:'Demo Student', access_code:code, image_url:'' };
+      showLoading(false);
+      await loadWallMessagesAndShow(student);
+      return;
+    }
+
+    const data = await sb.get('students', `access_code=eq.${encodeURIComponent(code)}&select=id,name,access_code,image_url,is_activated,wall_password_hash&limit=1`);
+    const s = data[0];
+    if (!s) {
+      showLoading(false);
+      showAlert(document.getElementById('code-error'),'Code not found.');
+      showPage('home');
+      return;
+    }
+    showLoading(false);
+    openWallAuthGate(s);
+  } catch (err) {
+    showLoading(false);
+    const msg = (err && err.message) ? err.message : String(err);
+    alert(`Error loading wall. ${msg}`);
+  }
+}
+
+async function submitWallActivate() {
+  const errEl = document.getElementById('wall-auth-activate-error');
+  errEl.classList.remove('show');
+  const p1 = document.getElementById('wall-new-password').value;
+  const p2 = document.getElementById('wall-new-password-2').value;
+  if (p1.length < 6) { showAlert(errEl, 'كلمة السر يجب أن لا تقل عن 6 أحرف.'); return; }
+  if (p1 !== p2) { showAlert(errEl, 'كلمتا السر غير متطابقتين.'); return; }
+  if (!pendingWallStudent) return;
+
+  showLoading(true);
+  try {
+    const hash = await hashWallPassword(p1);
+    await sb.patch('students', { wall_password_hash: hash, is_activated: true }, `id=eq.${pendingWallStudent.id}`);
+    document.getElementById('wall-auth-modal').classList.remove('show');
+    pendingWallStudent.wall_password_hash = hash;
+    pendingWallStudent.is_activated = true;
+    const st = pendingWallStudent;
+    pendingWallStudent = null;
+    await loadWallMessagesAndShow(st);
+  } catch (e) {
+    showLoading(false);
+    showAlert(errEl, `تعذر الحفظ. ${(e && e.message) ? e.message : e}`);
+  }
+}
+
+async function submitWallLogin() {
+  const errEl = document.getElementById('wall-auth-login-error');
+  errEl.classList.remove('show');
+  const p = document.getElementById('wall-login-password').value;
+  if (!p) { showAlert(errEl, 'أدخل كلمة السر.'); return; }
+  if (!pendingWallStudent) return;
+
+  showLoading(true);
+  try {
+    const hash = await hashWallPassword(p);
+    const stored = (pendingWallStudent.wall_password_hash || '').toLowerCase();
+    if (hash.toLowerCase() !== stored) {
+      showLoading(false);
+      showAlert(errEl, 'كلمة السر غير صحيحة.');
+      return;
+    }
+    document.getElementById('wall-auth-modal').classList.remove('show');
+    const st = pendingWallStudent;
+    pendingWallStudent = null;
+    await loadWallMessagesAndShow(st);
+  } catch (e) {
+    showLoading(false);
+    showAlert(errEl, `خطأ. ${(e && e.message) ? e.message : e}`);
+  }
+}
+
+document.getElementById('wall-new-password').addEventListener('keydown', e => { if (e.key === 'Enter') submitWallActivate(); });
+document.getElementById('wall-new-password-2').addEventListener('keydown', e => { if (e.key === 'Enter') submitWallActivate(); });
+document.getElementById('wall-login-password').addEventListener('keydown', e => { if (e.key === 'Enter') submitWallLogin(); });
 function copyMyLink() {
   if (!currentStudent) return;
   const url = `${location.href.split('?')[0]}?code=${currentStudent.access_code}`;
