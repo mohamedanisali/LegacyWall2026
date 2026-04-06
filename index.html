@@ -1,753 +1,290 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>The Legacy Wall 🌿 — Class of 2026</title>
+  <title>جدار التخرج 🌿 — دفعة 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Syne:wght@400;500;700&display=swap" rel="stylesheet"/>
-
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Syne:wght@400;500;700&display=swap" rel="stylesheet"/>
   <style>
-    /* ═══════════════════════════════════════
-       TOKENS
-    ═══════════════════════════════════════ */
     :root {
-      --sage:      #6d9f7f;
-      --sage-lt:   #9dc4b0;
-      --sage-pale: #e8f2ec;
-      --sky:       #5a8fba;
-      --sky-lt:    #a3c4de;
-      --sky-pale:  #e5eff7;
-      --cream:     #f8f6f1;
-      --parchment: #ede9e0;
-      --stone:     #d8d3c8;
-      --ink:       #1e2420;
-      --ink-soft:  #3d4540;
-      --muted:     #7a8480;
-      --white:     #ffffff;
-      --error:     #c0392b;
-      --success:   #27ae60;
-
-      --r-sm: 10px;
-      --r-md: 16px;
-      --r-lg: 24px;
-      --r-xl: 32px;
-
-      --shadow-sm: 0 2px 12px rgba(30,36,32,.06);
-      --shadow-md: 0 6px 28px rgba(30,36,32,.1);
-      --shadow-lg: 0 16px 56px rgba(30,36,32,.14);
-
-      --ease-spring: cubic-bezier(.34,1.56,.64,1);
-      --ease-out:    cubic-bezier(.16,1,.3,1);
+      --sage:#6d9f7f;--sage-lt:#9dc4b0;--sage-pale:#e8f2ec;
+      --sky:#5a8fba;--sky-lt:#a3c4de;--sky-pale:#e5eff7;
+      --cream:#f8f6f1;--parchment:#ede9e0;--stone:#d8d3c8;
+      --ink:#1e2420;--ink-soft:#3d4540;--muted:#7a8480;--white:#fff;
+      --error:#c0392b;--success:#27ae60;
+      --r-sm:10px;--r-md:16px;--r-lg:24px;--r-xl:32px;
+      --shadow-sm:0 2px 12px rgba(30,36,32,.06);
+      --shadow-md:0 6px 28px rgba(30,36,32,.1);
+      --shadow-lg:0 16px 56px rgba(30,36,32,.14);
+      --ease-spring:cubic-bezier(.34,1.56,.64,1);
+      --ease-out:cubic-bezier(.16,1,.3,1);
     }
-
-    /* ═══════════════════════════════════════
-       RESET & BASE
-    ═══════════════════════════════════════ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Syne', sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* ═══════════════════════════════════════
-       AMBIENT BACKGROUND
-    ═══════════════════════════════════════ */
-    .ambient {
-      position: fixed; inset: 0; z-index: 0;
-      pointer-events: none; overflow: hidden;
-    }
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: .18;
-      animation: float linear infinite alternate;
-    }
-    .orb-1 { width:500px;height:500px;background:var(--sage);  top:-150px;left:-150px; animation-duration:18s; }
-    .orb-2 { width:380px;height:380px;background:var(--sky);   bottom:-100px;right:-100px; animation-duration:14s;animation-delay:-7s; }
-    .orb-3 { width:250px;height:250px;background:var(--sage-lt);top:40%;left:45%; animation-duration:22s;animation-delay:-11s; }
-    @keyframes float { to { transform: translate(60px,40px) scale(1.1); } }
-
-    /* ═══════════════════════════════════════
-       LAYOUT
-    ═══════════════════════════════════════ */
-    .page {
-      display: none;
-      position: relative; z-index: 1;
-      min-height: 100vh;
-    }
-    .page.active { display: block; }
-
-    .wrap {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 28px 20px 80px;
-    }
-
-    /* ═══════════════════════════════════════
-       SETUP BANNER (shown until configured)
-    ═══════════════════════════════════════ */
-    #setup-banner {
-      background: linear-gradient(135deg,#fff3cd,#fdeeba);
-      border: 2px solid #f0c040;
-      border-radius: var(--r-md);
-      padding: 20px 24px;
-      margin-bottom: 24px;
-      font-size: .88rem;
-      line-height: 1.6;
-      color: #7a5c00;
-      display: none;
-    }
-    #setup-banner.show { display: block; }
-    #setup-banner strong { color: #5a4200; }
-    #setup-banner code {
-      background: rgba(0,0,0,.07);
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-family: monospace;
-      font-size: .82rem;
-    }
-
-    /* ═══════════════════════════════════════
-       BACK LINK
-    ═══════════════════════════════════════ */
-    .back-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      color: var(--muted); font-size: .88rem; font-weight: 400;
-      text-decoration: none; margin-bottom: 28px;
-      transition: color .2s, gap .2s;
-    }
-    .back-link:hover { color: var(--sage); gap: 10px; }
-
-    /* ═══════════════════════════════════════
-       TYPOGRAPHY
-    ═══════════════════════════════════════ */
-    .display {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 9vw, 3.4rem);
-      font-weight: 600;
-      line-height: 1.05;
-      letter-spacing: -.02em;
-    }
-    .display em { font-style: italic; color: var(--sage); }
-    .label {
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .body-sm { font-size: .88rem; line-height: 1.65; color: var(--muted); }
-
-    /* ═══════════════════════════════════════
-       CARDS
-    ═══════════════════════════════════════ */
-    .card {
-      background: var(--white);
-      border-radius: var(--r-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-    }
-    .card + .card { margin-top: 14px; }
-
-    /* ═══════════════════════════════════════
-       INPUTS
-    ═══════════════════════════════════════ */
-    .field { margin-bottom: 18px; }
-    .field label {
-      display: block;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .input {
-      width: 100%;
-      padding: 13px 16px;
-      border: 2px solid var(--parchment);
-      border-radius: var(--r-sm);
-      font-family: 'Syne', sans-serif;
-      font-size: .95rem;
-      color: var(--ink);
-      background: var(--cream);
-      outline: none;
-      transition: border-color .2s, box-shadow .2s, background .2s;
-      appearance: none;
-    }
-    .input:focus {
-      border-color: var(--sage);
-      background: var(--white);
-      box-shadow: 0 0 0 4px rgba(109,159,127,.12);
-    }
-    .input::placeholder { color: var(--stone); }
-    textarea.input { resize: vertical; min-height: 130px; line-height: 1.65; }
-    .input.code { text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: 1.05rem; }
-
-    /* char count */
-    .char-row { display: flex; justify-content: flex-end; margin-top: 6px; }
-    .char-count { font-size: .75rem; color: var(--muted); }
-    .char-count.warn { color: #e07b3f; }
-
-    /* ═══════════════════════════════════════
-       BUTTONS
-    ═══════════════════════════════════════ */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 24px;
-      border: none; border-radius: var(--r-sm);
-      font-family: 'Syne', sans-serif; font-size: .92rem; font-weight: 700;
-      cursor: pointer; text-decoration: none;
-      transition: opacity .2s, transform .18s var(--ease-out), box-shadow .2s;
-      letter-spacing: .03em;
-    }
-    .btn:hover  { opacity: .88; transform: translateY(-2px); }
-    .btn:active { transform: translateY(0); }
-    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-    .btn-full { width: 100%; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--sage), var(--sky));
-      color: var(--white);
-      box-shadow: 0 4px 18px rgba(109,159,127,.35);
-    }
-    .btn-primary:hover { box-shadow: 0 8px 28px rgba(109,159,127,.45); }
-
-    .btn-ghost {
-      background: var(--parchment);
-      color: var(--ink-soft);
-    }
-    .btn-ghost:hover { background: var(--stone); }
-
-    .btn-sage-outline {
-      background: transparent;
-      border: 2px solid var(--sage-lt);
-      color: var(--sage);
-    }
-
-    /* ═══════════════════════════════════════
-       ALERTS
-    ═══════════════════════════════════════ */
-    .alert {
-      padding: 12px 16px;
-      border-radius: var(--r-sm);
-      font-size: .87rem;
-      line-height: 1.5;
-      margin-top: 12px;
-      display: none;
-    }
-    .alert.show { display: block; }
-    .alert-error { background: #fef2f2; color: var(--error); border-left: 3px solid var(--error); }
-    .alert-success { background: #f0faf4; color: var(--success); border-left: 3px solid var(--success); }
-
-    /* ═══════════════════════════════════════
-       ANIMATIONS
-    ═══════════════════════════════════════ */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(.82); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-    .anim-up  { animation: fadeUp .65s var(--ease-out) both; }
-    .anim-pop { animation: popIn  .55s var(--ease-spring) both; }
-    .delay-1 { animation-delay: .08s; }
-    .delay-2 { animation-delay: .16s; }
-    .delay-3 { animation-delay: .24s; }
-    .delay-4 { animation-delay: .32s; }
-
-    /* ═══════════════════════════════════════
-       ── PAGE 1: LANDING ──
-    ═══════════════════════════════════════ */
-    .hero-header {
-      padding: 52px 0 44px;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--sage-pale);
-      color: var(--sage);
-      border-radius: 20px; padding: 7px 16px;
-      font-size: .78rem; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-    .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
-
-    .hero-sub {
-      font-size: .97rem;
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: 14px;
-      line-height: 1.6;
-    }
-
-    /* search */
-    .search-wrap { position: relative; }
-    .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 1rem; pointer-events: none; }
-    #search-input { padding-left: 44px; }
-
-    #search-results { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 4px; }
-
-    .result-item {
-      display: flex; align-items: center; gap: 14px;
-      padding: 14px 16px;
-      background: var(--cream);
-      border: 1.5px solid transparent;
-      border-radius: var(--r-sm);
-      cursor: pointer; text-decoration: none; color: var(--ink);
-      transition: border-color .2s, transform .15s, box-shadow .2s;
-      animation: fadeUp .25s var(--ease-out) both;
-    }
-    .result-item:hover { border-color: var(--sage-lt); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .result-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg,var(--sage-lt),var(--sky-lt)); flex-shrink: 0; }
-    .result-name { font-weight: 700; font-size: .92rem; }
-    .result-code { font-size: .75rem; color: var(--muted); margin-top: 1px; }
-    .result-arrow { margin-left: auto; color: var(--sage); font-size: 1.1rem; }
-
-    .no-results { text-align: center; padding: 20px 0; color: var(--muted); font-size: .88rem; }
-
-    /* divider */
-    .or-divider {
-      display: flex; align-items: center; gap: 14px;
-      margin: 24px 0;
-      color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em;
-    }
-    .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--parchment); }
-
-    .code-row { display: flex; gap: 10px; }
-    .code-row .input { flex: 1; }
-
-    /* skeleton */
-    .skel { background: linear-gradient(90deg,var(--parchment) 25%,var(--cream) 50%,var(--parchment) 75%); background-size: 200%; animation: shimmer 1.2s infinite; border-radius: var(--r-sm); height: 58px; }
-    @keyframes shimmer { to { background-position: -200% 0; } }
-
-    /* ═══════════════════════════════════════
-       ── PAGE 2: WRITE ──
-    ═══════════════════════════════════════ */
-    .recipient-band {
-      display: flex; align-items: center; gap: 16px;
-      background: linear-gradient(135deg, var(--sage), var(--sky));
-      border-radius: var(--r-lg);
-      padding: 22px 24px;
-      color: var(--white);
-      margin-bottom: 18px;
-    }
-    .rec-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,.2); border: 2.5px solid rgba(255,255,255,.5); flex-shrink: 0; }
-    .rec-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
-    .rec-sub  { font-size: .82rem; opacity: .8; margin-top: 4px; }
-
-    /* emoji strip */
-    .emoji-strip { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
-    .emoji-btn {
-      background: var(--parchment); border: none; border-radius: 8px;
-      padding: 6px 10px; font-size: 1.05rem; cursor: pointer;
-      transition: transform .15s, background .15s;
-    }
-    .emoji-btn:hover { background: var(--sage-pale); transform: scale(1.18); }
-
-    /* privacy note */
-    .privacy-note {
-      display: flex; align-items: flex-start; gap: 10px;
-      background: var(--sage-pale);
-      border-left: 3px solid var(--sage);
-      border-radius: 0 var(--r-sm) var(--r-sm) 0;
-      padding: 12px 14px;
-      font-size: .82rem; color: var(--muted); line-height: 1.55;
-      margin-bottom: 20px;
-    }
-
-    /* ═══════════════════════════════════════
-       ── PAGE 3: SUCCESS ──
-    ═══════════════════════════════════════ */
-    #page-success {
-      display: none;
-      align-items: center; justify-content: center;
-      min-height: 100vh;
-    }
-    #page-success.active { display: flex; }
-
-    .success-card {
-      background: var(--white);
-      border-radius: var(--r-xl);
-      padding: 52px 36px;
-      max-width: 400px;
-      width: calc(100% - 32px);
-      text-align: center;
-      box-shadow: var(--shadow-lg);
-    }
-    .success-ring {
-      width: 96px; height: 96px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sage), var(--sky));
-      margin: 0 auto 28px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 44px;
-      box-shadow: 0 14px 44px rgba(90,143,186,.35);
-    }
-    .success-title { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; margin-bottom: 14px; }
-    .success-msg   { color: var(--muted); font-size: .95rem; line-height: 1.65; margin-bottom: 32px; }
-    .success-name  { color: var(--sage); font-weight: 700; }
-
-    .quote-box {
-      background: var(--sage-pale);
-      border-left: 3px solid var(--sage);
-      border-radius: 0 var(--r-sm) var(--r-sm) 0;
-      padding: 14px 18px;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1rem;
-      color: var(--ink-soft);
-      text-align: left;
-      line-height: 1.6;
-      margin-bottom: 32px;
-    }
-
-    .btn-stack { display: flex; flex-direction: column; gap: 10px; }
-
-    /* confetti canvas */
-    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
-
-    /* ═══════════════════════════════════════
-       ── PAGE 4: WALL ──
-    ═══════════════════════════════════════ */
-    .wall-hero {
-      background: linear-gradient(135deg, var(--sage), var(--sky));
-      border-radius: var(--r-xl);
-      padding: 36px 28px;
-      text-align: center;
-      color: var(--white);
-      margin-bottom: 20px;
-      position: relative; overflow: hidden;
-    }
-    .wall-hero::after {
-      content: '🌿';
-      position: absolute; font-size: 130px; opacity: .1;
-      bottom: -20px; right: -20px; transform: rotate(-20deg);
-    }
-    .wall-hero-avatar { width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,.5); object-fit: cover; background: rgba(255,255,255,.2); margin-bottom: 16px; }
-    .wall-hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; }
-    .wall-hero p  { opacity: .82; font-size: .88rem; margin-top: 6px; }
-    .wall-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.2); border-radius: 20px; padding: 6px 14px; font-size: .78rem; margin-top: 14px; }
-
-    .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-    .stat-card { background: var(--white); border-radius: var(--r-md); padding: 20px; text-align: center; box-shadow: var(--shadow-sm); }
-    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--sage); }
-    .stat-lbl { font-size: .75rem; color: var(--muted); margin-top: 4px; }
-
-    .section-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-
-    .msg-card {
-      background: var(--white);
-      border-radius: var(--r-md);
-      padding: 22px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-      border-left: 3px solid var(--sage-lt);
-      transition: transform .2s, box-shadow .2s;
-      animation: fadeUp .4s var(--ease-out) both;
-    }
-    .msg-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .msg-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-    .msg-sender { font-weight: 700; font-size: .9rem; }
-    .msg-time   { font-size: .72rem; color: var(--muted); }
-    .msg-body   { font-size: .93rem; line-height: 1.7; color: var(--ink-soft); }
-
-    .empty-state { text-align: center; padding: 52px 20px; color: var(--muted); }
-    .empty-icon { font-size: 52px; margin-bottom: 14px; }
-    .empty-state h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
-
-    .share-card {
-      background: linear-gradient(135deg, var(--sage-pale), var(--sky-pale));
-      border: 1.5px dashed var(--sage-lt);
-      border-radius: var(--r-md);
-      padding: 24px;
-      text-align: center;
-      margin-top: 20px;
-    }
-    .share-card p { font-size: .88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
-    .copy-feedback { font-size: .8rem; color: var(--sage); margin-top: 10px; min-height: 18px; }
-
-    /* ═══════════════════════════════════════
-       LOADING OVERLAY
-    ═══════════════════════════════════════ */
-    #loading {
-      position: fixed; inset: 0; z-index: 200;
-      background: var(--cream);
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 14px;
-      transition: opacity .4s;
-    }
-    #loading.fade { opacity: 0; pointer-events: none; }
-    .spinner { width: 40px; height: 40px; border: 3px solid var(--stone); border-top-color: var(--sage); border-radius: 50%; animation: spin .8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-text { font-size: .88rem; color: var(--muted); }
-
-    /* ═══════════════════════════════════════
-       WALL AUTH (glass popup)
-    ═══════════════════════════════════════ */
-    #wall-auth-modal {
-      display: none;
-      position: fixed; inset: 0; z-index: 155;
-      align-items: center; justify-content: center;
-      padding: 20px;
-      background: rgba(30, 36, 32, .45);
-      backdrop-filter: blur(8px);
-    }
-    #wall-auth-modal.show { display: flex; }
-    .wall-auth-glass {
-      max-width: 400px; width: 100%;
-      background: rgba(255, 255, 255, .78);
-      border: 1px solid rgba(255, 255, 255, .65);
-      border-radius: var(--r-lg);
-      padding: 28px 26px;
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(109, 159, 127, .08) inset;
-      text-align: center;
-    }
-    #wall-auth-modal[dir="rtl"] .body-sm { direction: rtl; text-align: center; }
-    .wall-auth-icon { font-size: 2rem; margin-bottom: 14px; }
-    .wall-auth-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 8px;
-      line-height: 1.2;
-    }
-    .wall-auth-sub { font-size: .86rem; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
-    .wall-auth-fields { text-align: left; }
-    #wall-auth-modal[dir="rtl"] .wall-auth-fields { text-align: right; }
-    .wall-auth-fields .field { margin-bottom: 14px; }
-    .wall-auth-actions { display: flex; gap: 10px; margin-top: 18px; }
-    .wall-auth-actions .btn { flex: 1; }
-
-    /* ═══════════════════════════════════════
-       RESPONSIVE
-    ═══════════════════════════════════════ */
-    @media (max-width: 420px) {
-      .code-row { flex-direction: column; }
-      .success-card { padding: 36px 24px; }
-    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+    .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18;animation:float linear infinite alternate;}
+    .orb-1{width:500px;height:500px;background:var(--sage);top:-150px;right:-150px;animation-duration:18s;}
+    .orb-2{width:380px;height:380px;background:var(--sky);bottom:-100px;left:-100px;animation-duration:14s;animation-delay:-7s;}
+    .orb-3{width:250px;height:250px;background:var(--sage-lt);top:40%;right:45%;animation-duration:22s;animation-delay:-11s;}
+    @keyframes float{to{transform:translate(60px,40px) scale(1.1);}}
+    .page{display:none;position:relative;z-index:1;min-height:100vh;}
+    .page.active{display:block;}
+    .wrap{max-width:600px;margin:0 auto;padding:28px 20px 80px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;text-decoration:none;margin-bottom:28px;transition:color .2s,gap .2s;}
+    .back-link:hover{color:var(--sage);gap:10px;}
+    .display{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,9vw,3.4rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;}
+    .display em{font-style:italic;color:var(--sage);}
+    .label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+    .body-sm{font-size:.88rem;line-height:1.65;color:var(--muted);}
+    .card{background:var(--white);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-md);}
+    .card+.card{margin-top:14px;}
+    .field{margin-bottom:18px;}
+    .field label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+    .input{width:100%;padding:13px 16px;border:2px solid var(--parchment);border-radius:var(--r-sm);font-family:'Tajawal',sans-serif;font-size:.95rem;color:var(--ink);background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;appearance:none;}
+    .input:focus{border-color:var(--sage);background:var(--white);box-shadow:0 0 0 4px rgba(109,159,127,.12);}
+    .input::placeholder{color:var(--stone);}
+    textarea.input{resize:vertical;min-height:130px;line-height:1.65;}
+    .input.code{letter-spacing:.14em;font-weight:700;font-size:1.05rem;text-align:center;direction:ltr;}
+    .char-row{display:flex;justify-content:flex-end;margin-top:6px;}
+    .char-count{font-size:.75rem;color:var(--muted);}
+    .char-count.warn{color:#e07b3f;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border:none;border-radius:var(--r-sm);font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .18s var(--ease-out),box-shadow .2s;letter-spacing:.03em;}
+    .btn:hover{opacity:.88;transform:translateY(-2px);}
+    .btn:active{transform:translateY(0);}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+    .btn-full{width:100%;}
+    .btn-primary{background:linear-gradient(135deg,var(--sage),var(--sky));color:var(--white);box-shadow:0 4px 18px rgba(109,159,127,.35);}
+    .btn-primary:hover{box-shadow:0 8px 28px rgba(109,159,127,.45);}
+    .btn-ghost{background:var(--parchment);color:var(--ink-soft);}
+    .btn-ghost:hover{background:var(--stone);}
+    .btn-sage-outline{background:transparent;border:2px solid var(--sage-lt);color:var(--sage);}
+    .alert{padding:12px 16px;border-radius:var(--r-sm);font-size:.87rem;line-height:1.5;margin-top:12px;display:none;}
+    .alert.show{display:block;}
+    .alert-error{background:#fef2f2;color:var(--error);border-right:3px solid var(--error);}
+    .alert-success{background:#f0faf4;color:var(--success);border-right:3px solid var(--success);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes popIn{from{opacity:0;transform:scale(.82);}to{opacity:1;transform:scale(1);}}
+    .anim-up{animation:fadeUp .65s var(--ease-out) both;}
+    .anim-pop{animation:popIn .55s var(--ease-spring) both;}
+    .delay-1{animation-delay:.08s;}.delay-2{animation-delay:.16s;}.delay-3{animation-delay:.24s;}.delay-4{animation-delay:.32s;}
+    /* PAGE 1 */
+    .hero-header{padding:52px 0 44px;text-align:center;}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--sage-pale);color:var(--sage);border-radius:20px;padding:7px 16px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;}
+    .hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+    .hero-sub{font-size:.97rem;color:var(--muted);font-weight:400;margin-top:14px;line-height:1.6;}
+    .search-wrap{position:relative;}
+    .search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none;}
+    #search-input{padding-right:44px;}
+    #search-results{margin-top:12px;display:flex;flex-direction:column;gap:8px;min-height:4px;}
+    .result-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--cream);border:1.5px solid transparent;border-radius:var(--r-sm);cursor:pointer;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .15s,box-shadow .2s;animation:fadeUp .25s var(--ease-out) both;}
+    .result-item:hover{border-color:var(--sage-lt);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+    .result-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--sage-lt),var(--sky-lt));flex-shrink:0;}
+    .result-name{font-weight:700;font-size:.92rem;}
+    .result-code{font-size:.75rem;color:var(--muted);margin-top:1px;direction:ltr;}
+    .result-arrow{margin-right:auto;color:var(--sage);font-size:1.1rem;}
+    .no-results{text-align:center;padding:20px 0;color:var(--muted);font-size:.88rem;}
+    .or-divider{display:flex;align-items:center;gap:14px;margin:24px 0;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em;}
+    .or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--parchment);}
+    .code-row{display:flex;gap:10px;}
+    .code-row .input{flex:1;}
+    .skel{background:linear-gradient(90deg,var(--parchment) 25%,var(--cream) 50%,var(--parchment) 75%);background-size:200%;animation:shimmer 1.2s infinite;border-radius:var(--r-sm);height:58px;}
+    @keyframes shimmer{to{background-position:-200% 0;}}
+    /* PAGE 2 */
+    .recipient-band{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,var(--sage),var(--sky));border-radius:var(--r-lg);padding:22px 24px;color:var(--white);margin-bottom:18px;}
+    .rec-avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.2);border:2.5px solid rgba(255,255,255,.5);flex-shrink:0;}
+    .rec-name{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:700;line-height:1.1;}
+    .rec-sub{font-size:.82rem;opacity:.8;margin-top:4px;}
+    .emoji-strip{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
+    .emoji-btn{background:var(--parchment);border:none;border-radius:8px;padding:6px 10px;font-size:1.05rem;cursor:pointer;transition:transform .15s,background .15s;}
+    .emoji-btn:hover{background:var(--sage-pale);transform:scale(1.18);}
+    .privacy-note{display:flex;align-items:flex-start;gap:10px;background:var(--sage-pale);border-right:3px solid var(--sage);border-radius:0 0 var(--r-sm) var(--r-sm);padding:12px 14px;font-size:.82rem;color:var(--muted);line-height:1.55;margin-bottom:20px;}
+    /* PAGE 3 */
+    #page-success{display:none;align-items:center;justify-content:center;min-height:100vh;}
+    #page-success.active{display:flex;}
+    .success-card{background:var(--white);border-radius:var(--r-xl);padding:52px 36px;max-width:400px;width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow-lg);}
+    .success-ring{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--sky));margin:0 auto 28px;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 14px 44px rgba(90,143,186,.35);}
+    .success-title{font-family:'Tajawal',sans-serif;font-size:2rem;font-weight:700;margin-bottom:14px;}
+    .success-msg{color:var(--muted);font-size:.95rem;line-height:1.65;margin-bottom:32px;}
+    .success-name{color:var(--sage);font-weight:700;}
+    .quote-box{background:var(--sage-pale);border-right:3px solid var(--sage);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 18px;font-family:'Tajawal',sans-serif;font-style:italic;font-size:1rem;color:var(--ink-soft);text-align:right;line-height:1.6;margin-bottom:32px;}
+    .btn-stack{display:flex;flex-direction:column;gap:10px;}
+    #confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:100;}
+    /* PAGE 4 WALL */
+    .wall-hero{background:linear-gradient(135deg,var(--sage),var(--sky));border-radius:var(--r-xl);padding:36px 28px;text-align:center;color:var(--white);margin-bottom:20px;position:relative;overflow:hidden;}
+    .wall-hero::after{content:'🌿';position:absolute;font-size:130px;opacity:.1;bottom:-20px;left:-20px;transform:rotate(20deg);}
+    .wall-hero-avatar{width:80px;height:80px;border-radius:50%;border:3px solid rgba(255,255,255,.5);object-fit:cover;background:rgba(255,255,255,.2);margin-bottom:16px;}
+    .wall-hero h1{font-family:'Tajawal',sans-serif;font-size:2rem;font-weight:700;}
+    .wall-hero p{opacity:.82;font-size:.88rem;margin-top:6px;}
+    .wall-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border-radius:20px;padding:6px 14px;font-size:.78rem;margin-top:14px;}
+    .stats-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+    .stat-card{background:var(--white);border-radius:var(--r-md);padding:20px;text-align:center;box-shadow:var(--shadow-sm);}
+    .stat-num{font-family:'Tajawal',sans-serif;font-size:2rem;font-weight:700;color:var(--sage);}
+    .stat-lbl{font-size:.75rem;color:var(--muted);margin-top:4px;}
+    .section-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+    .msg-card{background:var(--white);border-radius:var(--r-md);padding:22px;margin-bottom:12px;box-shadow:var(--shadow-sm);border-right:3px solid var(--sage-lt);transition:transform .2s,box-shadow .2s;animation:fadeUp .4s var(--ease-out) both;}
+    .msg-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+    .msg-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
+    .msg-sender{font-weight:700;font-size:.9rem;}
+    .msg-time{font-size:.72rem;color:var(--muted);}
+    .msg-body{font-size:.93rem;line-height:1.7;color:var(--ink-soft);}
+    .empty-state{text-align:center;padding:52px 20px;color:var(--muted);}
+    .empty-icon{font-size:52px;margin-bottom:14px;}
+    .empty-state h3{font-family:'Tajawal',sans-serif;font-size:1.6rem;font-weight:700;color:var(--ink);margin-bottom:8px;}
+    .share-card{background:linear-gradient(135deg,var(--sage-pale),var(--sky-pale));border:1.5px dashed var(--sage-lt);border-radius:var(--r-md);padding:24px;text-align:center;margin-top:20px;}
+    .share-card p{font-size:.88rem;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+    .copy-feedback{font-size:.8rem;color:var(--sage);margin-top:10px;min-height:18px;}
+    /* LOADING */
+    #loading{position:fixed;inset:0;z-index:200;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .4s;}
+    #loading.fade{opacity:0;pointer-events:none;}
+    .spinner{width:40px;height:40px;border:3px solid var(--stone);border-top-color:var(--sage);border-radius:50%;animation:spin .8s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .loading-text{font-size:.88rem;color:var(--muted);}
+    /* WALL PROMPT */
+    #wall-prompt{display:none;position:fixed;inset:0;z-index:150;background:rgba(30,36,32,.5);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;}
+    /* WALL AUTH */
+    #wall-auth-modal{display:none;position:fixed;inset:0;z-index:155;align-items:center;justify-content:center;padding:20px;background:rgba(30,36,32,.45);backdrop-filter:blur(8px);}
+    #wall-auth-modal.show{display:flex;}
+    .wall-auth-glass{max-width:400px;width:100%;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.65);border-radius:var(--r-lg);padding:28px 26px;box-shadow:var(--shadow-lg);text-align:center;}
+    .wall-auth-icon{font-size:2rem;margin-bottom:14px;}
+    .wall-auth-title{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:8px;}
+    .wall-auth-sub{font-size:.86rem;color:var(--muted);line-height:1.55;margin-bottom:18px;}
+    .wall-auth-fields{text-align:right;}
+    .wall-auth-fields .field{margin-bottom:14px;}
+    .wall-auth-actions{display:flex;gap:10px;margin-top:18px;}
+    .wall-auth-actions .btn{flex:1;}
+    @media(max-width:420px){.code-row{flex-direction:column;}.success-card{padding:36px 24px;}}
   </style>
 </head>
 <body>
-
-<!-- ════════════════════════════════════════════
-     AMBIENT BACKGROUND
-════════════════════════════════════════════ -->
-<div class="ambient">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
-
-<!-- ════════════════════════════════════════════
-     LOADING
-════════════════════════════════════════════ -->
-<div id="loading">
-  <div class="spinner"></div>
-  <p class="loading-text">Loading Legacy Wall…</p>
-</div>
-
-<!-- ════════════════════════════════════════════
-     CONFETTI CANVAS
-════════════════════════════════════════════ -->
+<div class="ambient"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div id="loading"><div class="spinner"></div><p class="loading-text">جاري تحميل جدار التخرج…</p></div>
 <canvas id="confetti-canvas"></canvas>
 
-<!-- ════════════════════════════════════════════
-     PAGE 1 — LANDING
-════════════════════════════════════════════ -->
+<!-- PAGE 1: HOME -->
 <div id="page-home" class="page">
   <div class="wrap">
-
-    <div id="setup-banner">
-      ⚙️ <strong>Setup required:</strong> Open this file in a text editor and replace
-      <code>YOUR_SUPABASE_URL</code> and <code>YOUR_SUPABASE_ANON_KEY</code> with your
-      Supabase project credentials. See the README for step-by-step instructions.
-    </div>
-
     <header class="hero-header">
-      <div class="anim-up">
-        <div class="hero-badge"><span class="dot"></span> Class of 2026</div>
-      </div>
-      <h1 class="display anim-up delay-1">The <em>Legacy</em><br/>Wall</h1>
-      <p class="hero-sub anim-up delay-2">Leave a memory for someone you'll carry with you — long after graduation day 🌿</p>
+      <div class="anim-up"><div class="hero-badge"><span class="dot"></span> دفعة 2026</div></div>
+      <h1 class="display anim-up delay-1">جدار <em>التخرج</em></h1>
+      <p class="hero-sub anim-up delay-2">اكتب ذكرى لزميل ستحمله معك بعد يوم التخرج 🌿</p>
     </header>
-
     <div class="card anim-up delay-2">
-      <div class="label" style="margin-bottom:16px">Find a classmate</div>
+      <div class="label" style="margin-bottom:16px">ابحث عن زميل</div>
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
-        <input class="input" id="search-input" type="text" placeholder="Search by name…" autocomplete="off" aria-label="Search students"/>
+        <input class="input" id="search-input" type="text" placeholder="اكتب الاسم للبحث…" autocomplete="off" aria-label="بحث"/>
       </div>
       <div id="search-results"></div>
-
-      <div class="or-divider">or enter code directly</div>
-
+      <div class="or-divider">أو أدخل الكود مباشرة</div>
       <div class="code-row">
-        <input class="input code" id="code-input" type="text" placeholder="K101" maxlength="10" aria-label="Student code"/>
-        <button class="btn btn-primary" onclick="goByCode()" style="white-space:nowrap">Go →</button>
+        <input class="input code" id="code-input" type="text" placeholder="مثال: A001" maxlength="10" aria-label="كود الطالب"/>
+        <button class="btn btn-primary" onclick="goByCode()" style="white-space:nowrap">انتقل ←</button>
       </div>
       <div class="alert alert-error" id="code-error"></div>
     </div>
-
     <p class="body-sm anim-up delay-4" style="text-align:center;margin-top:28px">
-      Already received messages?
-      <a href="#" onclick="goToWall(); return false;" style="color:var(--sage);font-weight:700;text-decoration:none">View your wall →</a>
+      عندك رسائل؟ <a href="#" onclick="goToWall();return false;" style="color:var(--sage);font-weight:700;text-decoration:none">اعرض جدارك ←</a>
     </p>
-
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════
-     PAGE 2 — WRITE A MEMORY
-════════════════════════════════════════════ -->
+<!-- PAGE 2: WRITE -->
 <div id="page-write" class="page">
   <div class="wrap">
-    <a class="back-link" href="#" onclick="showPage('home'); return false;">← Back</a>
-
+    <a class="back-link" href="#" onclick="showPage('home');return false;">→ رجوع</a>
     <div class="recipient-band anim-pop" id="recipient-band">
       <img class="rec-avatar" id="rec-avatar" src="" alt=""/>
       <div>
         <div class="rec-name" id="rec-name">—</div>
-        <div class="rec-sub" id="rec-sub">Class of 2026</div>
+        <div class="rec-sub" id="rec-sub">دفعة 2026</div>
       </div>
     </div>
-
     <div class="card anim-up delay-1">
-      <div class="privacy-note">
-        🔒 Only <strong id="private-name">your classmate</strong> can read this.
-        Messages are filtered for respectful content.
-      </div>
-
+      <div class="privacy-note">🔒 فقط <strong id="private-name">زميلك</strong> يقدر يقرأ رسالتك.</div>
       <div class="field">
-        <label>Your name (optional)</label>
-        <input class="input" id="sender-name" type="text" placeholder="Your name, or leave blank to be anonymous" maxlength="80"/>
+        <label>اسمك (اختياري)</label>
+        <input class="input" id="sender-name" type="text" placeholder="اسمك أو اتركه فاضي للإخفاء" maxlength="80"/>
       </div>
-
       <div class="field">
-        <label>Your message ✍️</label>
-        <textarea class="input" id="msg-content" placeholder="A memory, a wish, an inside joke… something they'll smile at years from now 💚" maxlength="1000"></textarea>
+        <label>رسالتك ✍️</label>
+        <textarea class="input" id="msg-content" placeholder="ذكرى، أمنية، موقف لن تنساه… اكتب لزميلك من قلبك 💚" maxlength="1000"></textarea>
         <div class="char-row"><span class="char-count" id="char-count">0 / 1000</span></div>
         <div class="emoji-strip" id="emoji-strip"></div>
       </div>
-
-      <button class="btn btn-primary btn-full" id="submit-btn" onclick="submitMessage()">
-        Send Memory 💌
-      </button>
+      <button class="btn btn-primary btn-full" id="submit-btn" onclick="submitMessage()">أرسل الذكرى 💌</button>
       <div class="alert alert-error" id="submit-error"></div>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════
-     PAGE 3 — SUCCESS
-════════════════════════════════════════════ -->
+<!-- PAGE 3: SUCCESS -->
 <div id="page-success" class="page">
   <div class="success-card anim-pop">
     <div class="success-ring">💌</div>
-    <h2 class="success-title">Memory sent!</h2>
-    <p class="success-msg">
-      Your message is safely stored for
-      <span class="success-name" id="success-name">your classmate</span>.
-      They'll read it and smile — promise 🌿
-    </p>
-    <div class="quote-box">
-      "The best things in life aren't things — they're the memories we carry together."
-    </div>
+    <h2 class="success-title">تم الإرسال!</h2>
+    <p class="success-msg">رسالتك وصلت بأمان لـ <span class="success-name" id="success-name">زميلك</span>. هيقراها ويبتسم 🌿</p>
+    <div class="quote-box">"أجمل ما في الحياة ليس الأشياء، بل الذكريات التي نحملها معاً."</div>
     <div class="btn-stack">
-      <button class="btn btn-primary" onclick="showPage('home')">✍️ Write to someone else</button>
-      <button class="btn btn-ghost" onclick="showPage('home')">← Back to home</button>
+      <button class="btn btn-primary" onclick="showPage('home')">✍️ اكتب لشخص آخر</button>
+      <button class="btn btn-ghost" onclick="showPage('home')">→ الرئيسية</button>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════
-     PAGE 4 — MY WALL
-════════════════════════════════════════════ -->
+<!-- PAGE 4: WALL -->
 <div id="page-wall" class="page">
   <div class="wrap">
-    <a class="back-link" href="#" onclick="showPage('home'); return false;">← Home</a>
-
+    <a class="back-link" href="#" onclick="showPage('home');return false;">→ الرئيسية</a>
     <div class="wall-hero anim-pop">
       <img class="wall-hero-avatar" id="wall-avatar" src="" alt=""/>
-      <h1 id="wall-name">Your Wall</h1>
-      <p>Your private memory wall</p>
-      <div class="wall-badge">🔒 Private · Class of 2026</div>
+      <h1 id="wall-name">جدارك</h1>
+      <p>جدار ذكرياتك الخاص</p>
+      <div class="wall-badge">🔒 خاص · دفعة 2026</div>
     </div>
-
     <div class="stats-row anim-up delay-1">
-      <div class="stat-card">
-        <div class="stat-num" id="stat-total">—</div>
-        <div class="stat-lbl">Memories received</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="stat-named">—</div>
-        <div class="stat-lbl">Named senders</div>
-      </div>
+      <div class="stat-card"><div class="stat-num" id="stat-total">—</div><div class="stat-lbl">ذكرى وصلتك</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-named">—</div><div class="stat-lbl">بأسماء معروفة</div></div>
     </div>
-
     <div class="anim-up delay-2">
       <div class="section-label" id="wall-section-label"></div>
       <div id="wall-messages"></div>
     </div>
-
     <div class="share-card anim-up delay-3">
-      <p>🔗 Share your link — classmates need your code to write to you</p>
-      <button class="btn btn-sage-outline" onclick="copyMyLink()">Copy my link 📋</button>
+      <p>🔗 شارك كودك مع زملائك عشان يكتبوا لك</p>
+      <button class="btn btn-sage-outline" onclick="copyMyLink()">انسخ الرابط 📋</button>
       <div class="copy-feedback" id="copy-feedback"></div>
     </div>
   </div>
 </div>
 
-<!-- ════════════════════════════════════════════
-     WALL CODE PROMPT (modal-like overlay)
-════════════════════════════════════════════ -->
+<!-- WALL CODE PROMPT -->
 <div id="wall-prompt" style="display:none;position:fixed;inset:0;z-index:150;background:rgba(30,36,32,.5);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;">
   <div class="card anim-pop" style="max-width:360px;width:100%;text-align:center;">
     <div style="font-size:2rem;margin-bottom:16px">🔑</div>
-    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:8px">Enter your code</h3>
-    <p class="body-sm" style="margin-bottom:20px">Type your unique access code to see your private wall.</p>
-    <input class="input code" id="wall-code-input" type="text" placeholder="e.g. K101" maxlength="10" style="text-align:center;margin-bottom:12px"/>
+    <h3 style="font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:8px">أدخل كودك</h3>
+    <p class="body-sm" style="margin-bottom:20px">اكتب كودك الخاص لتشوف رسائلك.</p>
+    <input class="input code" id="wall-code-input" type="text" placeholder="مثال: A001" maxlength="10" style="text-align:center;margin-bottom:12px"/>
     <div class="alert alert-error" id="wall-code-error"></div>
     <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="btn btn-ghost" style="flex:1" onclick="hideWallPrompt()">Cancel</button>
-      <button class="btn btn-primary" style="flex:1" onclick="confirmWallCode()">View Wall →</button>
+      <button class="btn btn-ghost" style="flex:1" onclick="hideWallPrompt()">إلغاء</button>
+      <button class="btn btn-primary" style="flex:1" onclick="confirmWallCode()">عرض الجدار ←</button>
     </div>
   </div>
 </div>
 
-<!--
-  Supabase — أضف أعمدة حائط الطالب (SQL Editor):
-  alter table public.students add column if not exists is_activated boolean default false;
-  alter table public.students add column if not exists wall_password_hash text;
-  يجب أن تسمح سياسات RLS بـ UPDATE على صف الطالب عند تفعيل كلمة المرور (أو استخدم Edge Function + service role).
--->
-<div id="wall-auth-modal" dir="rtl" aria-modal="true" role="dialog">
+<!-- WALL AUTH MODAL -->
+<div id="wall-auth-modal" aria-modal="true" role="dialog">
   <div class="wall-auth-glass anim-pop">
-    <div class="wall-auth-icon" id="wall-auth-icon">🔐</div>
-
+    <div class="wall-auth-icon">🔐</div>
     <div id="wall-auth-activate-panel">
       <h3 class="wall-auth-title" id="wall-auth-activate-title">أهلاً بك</h3>
-      <p class="wall-auth-sub" id="wall-auth-activate-sub">بما أن هذه أول مرة، عيّن كلمة سر لحماية رسائلك.</p>
+      <p class="wall-auth-sub">أول مرة؟ عيّن كلمة سر لحماية رسائلك.</p>
       <div class="wall-auth-fields">
-        <div class="field">
-          <label>كلمة السر الجديدة</label>
-          <input class="input" id="wall-new-password" type="password" autocomplete="new-password" maxlength="128"/>
-        </div>
-        <div class="field">
-          <label>تأكيد كلمة السر</label>
-          <input class="input" id="wall-new-password-2" type="password" autocomplete="new-password" maxlength="128"/>
-        </div>
+        <div class="field"><label>كلمة السر الجديدة</label><input class="input" id="wall-new-password" type="password" autocomplete="new-password" maxlength="128"/></div>
+        <div class="field"><label>تأكيد كلمة السر</label><input class="input" id="wall-new-password-2" type="password" autocomplete="new-password" maxlength="128"/></div>
       </div>
       <div class="alert alert-error" id="wall-auth-activate-error"></div>
       <div class="wall-auth-actions">
@@ -755,15 +292,11 @@
         <button type="button" class="btn btn-primary" onclick="submitWallActivate()">تفعيل الحساب</button>
       </div>
     </div>
-
     <div id="wall-auth-login-panel" style="display:none">
-      <h3 class="wall-auth-title">مرحباً بعودتك</h3>
-      <p class="wall-auth-sub" id="wall-auth-login-sub">أدخل كلمة السر لعرض رسائلك الخاصة.</p>
+      <h3 class="wall-auth-title">مرحباً بعودتك 👋</h3>
+      <p class="wall-auth-sub" id="wall-auth-login-sub">أدخل كلمة السر لعرض رسائلك.</p>
       <div class="wall-auth-fields">
-        <div class="field">
-          <label>كلمة السر</label>
-          <input class="input" id="wall-login-password" type="password" autocomplete="current-password" maxlength="128"/>
-        </div>
+        <div class="field"><label>كلمة السر</label><input class="input" id="wall-login-password" type="password" autocomplete="current-password" maxlength="128"/></div>
       </div>
       <div class="alert alert-error" id="wall-auth-login-error"></div>
       <div class="wall-auth-actions">
@@ -775,524 +308,1260 @@
 </div>
 
 <script>
-/* ══════════════════════════════════════════════════════════════
-   ██████ CONFIG — REPLACE THESE TWO VALUES ████████████████████
-══════════════════════════════════════════════════════════════ */
-const SUPABASE_URL     = 'https://ipjuygahrjtxdnhkkjph.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlwanV5Z2Focmp0eGRuaGtranBoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1MDI0ODcsImV4cCI6MjA5MTA3ODQ4N30.uT2m2TM3cGykRGHG3EWc2Z6VrRg6OWndfHYemMPKIT0';
-/* ══════════════════════════════════════════════════════════════ */
+const STUDENTS_DB = [
+  { name: "آثر احمد السعید حمزه", access_code: "A001", image_url: "" },
+  { name: "آلاء البدراوي جبر", access_code: "A002", image_url: "" },
+  { name: "آلاء الدسوقي المھدي", access_code: "A003", image_url: "" },
+  { name: "آلاء العدل السید", access_code: "A004", image_url: "" },
+  { name: "آلاء ایمن حمدان", access_code: "A005", image_url: "" },
+  { name: "آلاء عبدالخالق محمود", access_code: "A006", image_url: "" },
+  { name: "آلاء محمد علي السید", access_code: "A007", image_url: "" },
+  { name: "آیات أیمن محمد الشیخ", access_code: "A008", image_url: "" },
+  { name: "آیة إبراھیم السید", access_code: "A009", image_url: "" },
+  { name: "آیة أحمد السید علي", access_code: "A010", image_url: "" },
+  { name: "آیة أكرم محمد حمودة", access_code: "A011", image_url: "" },
+  { name: "آیة ربیع أحمد عبده", access_code: "A012", image_url: "" },
+  { name: "آیة رضا على السید", access_code: "A013", image_url: "" },
+  { name: "آیة مادح محمد عزت", access_code: "A014", image_url: "" },
+  { name: "آیة ناجى الھادي محمد", access_code: "A015", image_url: "" },
+  { name: "آیة نجاح جمعة مصطفى", access_code: "A016", image_url: "" },
+  { name: "آیة ھاني طلعت", access_code: "A017", image_url: "" },
+  { name: "آیھ ابراھیم مصطفي", access_code: "A018", image_url: "" },
+  { name: "آیھ احمد محمد بكر", access_code: "A019", image_url: "" },
+  { name: "آیھ أسامھ محمد على", access_code: "A020", image_url: "" },
+  { name: "آیھ أسعد منصور عبده", access_code: "A021", image_url: "" },
+  { name: "آیھ اشرف الشربیني", access_code: "A022", image_url: "" },
+  { name: "آیھ حامد عبدالمعطى", access_code: "A023", image_url: "" },
+  { name: "آیھ حسن عبداللھ السید", access_code: "A024", image_url: "" },
+  { name: "آیھ حمدي محمد", access_code: "A025", image_url: "" },
+  { name: "آیھ صالح أحمد أحمد", access_code: "A026", image_url: "" },
+  { name: "آیھ عادل محمود", access_code: "A027", image_url: "" },
+  { name: "آیھ عبدالعزیز احمد", access_code: "A028", image_url: "" },
+  { name: "آیھ محمد عید محمد", access_code: "A029", image_url: "" },
+  { name: "آیھ محمد فتحي", access_code: "A030", image_url: "" },
+  { name: "آیھ محمد مصطفى أحمد", access_code: "A031", image_url: "" },
+  { name: "آیھ نشات عبده الحسیني", access_code: "A032", image_url: "" },
+  { name: "آیھ ولید عطیھ إبراھیم", access_code: "A033", image_url: "" },
+  { name: "ابرار رضا شعبان ابو الھدي", access_code: "A034", image_url: "" },
+  { name: "أحلام صلاح ذكي عبد السلام", access_code: "A035", image_url: "" },
+  { name: "احلام محمود علي زكي", access_code: "A036", image_url: "" },
+  { name: "احمد ابراھیم ابوالكمال", access_code: "A037", image_url: "" },
+  { name: "احمد السید ابراھیم", access_code: "A038", image_url: "" },
+  { name: "احمد السید احمد عباس", access_code: "A039", image_url: "" },
+  { name: "أحمد السید عبدالفتاح", access_code: "A040", image_url: "" },
+  { name: "أحمد السید محمد محمد", access_code: "A041", image_url: "" },
+  { name: "أحمد أیمن أحمد", access_code: "A042", image_url: "" },
+  { name: "احمد جلال الشربیني", access_code: "A043", image_url: "" },
+  { name: "احمد حسام محمد", access_code: "A044", image_url: "" },
+  { name: "احمد داود ابراھیم محمد", access_code: "A045", image_url: "" },
+  { name: "احمد رضا قندیل محمد", access_code: "A046", image_url: "" },
+  { name: "احمد رضا كمال احمد", access_code: "A047", image_url: "" },
+  { name: "احمد سبري محمد", access_code: "A048", image_url: "" },
+  { name: "احمد شعبان حموده السید", access_code: "A049", image_url: "" },
+  { name: "أحمد شیبات السعید", access_code: "A050", image_url: "" },
+  { name: "أحمد عادل رجب", access_code: "A051", image_url: "" },
+  { name: "أحمد عاطف أحمد علي", access_code: "A052", image_url: "" },
+  { name: "احمد عبدالفتاح السید", access_code: "A053", image_url: "" },
+  { name: "احمد عبدالھادي ذكي", access_code: "A054", image_url: "" },
+  { name: "احمد عوض على", access_code: "A055", image_url: "" },
+  { name: "احمد فایز حامد طرباى", access_code: "A056", image_url: "" },
+  { name: "احمد محمد السید زاھر", access_code: "A057", image_url: "" },
+  { name: "احمد محمد علي حسن", access_code: "A058", image_url: "" },
+  { name: "أحمد محمد محمد أحمد", access_code: "A059", image_url: "" },
+  { name: "أحمد محمد مصطفي", access_code: "A060", image_url: "" },
+  { name: "احمد محمود البنداري", access_code: "A061", image_url: "" },
+  { name: "احمد نبیل یونس ذكي", access_code: "A062", image_url: "" },
+  { name: "احمد ھاني سعد امین", access_code: "A063", image_url: "" },
+  { name: "أحمد ھانى سلیمان محمد", access_code: "A064", image_url: "" },
+  { name: "أحمد وائل رمضان", access_code: "A065", image_url: "" },
+  { name: "احمد وائل عوض محمد", access_code: "A066", image_url: "" },
+  { name: "احمد ولید انس صالح", access_code: "A067", image_url: "" },
+  { name: "احمد یوسف عبد الرحیم", access_code: "A068", image_url: "" },
+  { name: "ادھم امجد ایمن حجازي", access_code: "A069", image_url: "" },
+  { name: "ادھم حسن فوزي محمد", access_code: "A070", image_url: "" },
+  { name: "أسامھ مسعد محمد مسعد", access_code: "A071", image_url: "" },
+  { name: "اسراء ابراھیم", access_code: "A072", image_url: "" },
+  { name: "اسراء احمد السید", access_code: "A073", image_url: "" },
+  { name: "اسراء أسعد فرحات عبد العاطي", access_code: "A074", image_url: "" },
+  { name: "اسراء اشرف محمد", access_code: "A075", image_url: "" },
+  { name: "اسراء اشرف محمود", access_code: "A076", image_url: "" },
+  { name: "اسراء السید سالم احمد", access_code: "A077", image_url: "" },
+  { name: "اسراء السید فاید زین الدین", access_code: "A078", image_url: "" },
+  { name: "إسراء أیمن جمال احمد", access_code: "A079", image_url: "" },
+  { name: "إسراء ثروت عطیھ", access_code: "A080", image_url: "" },
+  { name: "اسراء جاد ابراھیم جاد", access_code: "A081", image_url: "" },
+  { name: "إسراء جلال ریاض", access_code: "A082", image_url: "" },
+  { name: "اسراء جمعھ ابراھیم", access_code: "A083", image_url: "" },
+  { name: "اسراء حاتم ابراھیم", access_code: "A084", image_url: "" },
+  { name: "اسراء حماده رشاد", access_code: "A085", image_url: "" },
+  { name: "اسراء خالد احمد علي", access_code: "A086", image_url: "" },
+  { name: "إسراء ذكي عبدالمنعم", access_code: "A087", image_url: "" },
+  { name: "إسراء رفعت إبراھیم", access_code: "A088", image_url: "" },
+  { name: "اسراء سامي السید", access_code: "A089", image_url: "" },
+  { name: "إسراء سیف رزق", access_code: "A090", image_url: "" },
+  { name: "إسراء شعبان شعبان", access_code: "A091", image_url: "" },
+  { name: "اسراء شعبان", access_code: "A092", image_url: "" },
+  { name: "إسراء صلاح عبدالوھاب", access_code: "A093", image_url: "" },
+  { name: "اسراء عبدالسلام مسعد", access_code: "A094", image_url: "" },
+  { name: "إسراء عبداللھ محمود", access_code: "A095", image_url: "" },
+  { name: "اسراء عبداللھ محمود", access_code: "A096", image_url: "" },
+  { name: "اسراء عطیھ المرسى", access_code: "A097", image_url: "" },
+  { name: "اسراء علي السید السید", access_code: "A098", image_url: "" },
+  { name: "اسراء عماد الدین", access_code: "A099", image_url: "" },
+  { name: "اسراء عماد طلبھ", access_code: "A100", image_url: "" },
+  { name: "إسراء عماد عز الدین", access_code: "A101", image_url: "" },
+  { name: "إسراء محمد أحمد محمد", access_code: "A102", image_url: "" },
+  { name: "إسراء محمد المغاوري", access_code: "A103", image_url: "" },
+  { name: "اسراء محمد محمد السید", access_code: "A104", image_url: "" },
+  { name: "اسراء محمد محمد علي", access_code: "A105", image_url: "" },
+  { name: "اسراء محمود احمد", access_code: "A106", image_url: "" },
+  { name: "إسراء ناصر فتحي امین", access_code: "A107", image_url: "" },
+  { name: "اسراء نشأت احمد", access_code: "A108", image_url: "" },
+  { name: "اسراء وائل على عبد الحمید", access_code: "A109", image_url: "" },
+  { name: "اسراء یاسر محمود", access_code: "A110", image_url: "" },
+  { name: "اسلام ابراھیم ابراھیم", access_code: "A111", image_url: "" },
+  { name: "اسلام سعد محمد المھدى", access_code: "A112", image_url: "" },
+  { name: "اسلام عطیھ مرسى", access_code: "A113", image_url: "" },
+  { name: "اسلام محمد عبدالعلیم", access_code: "A114", image_url: "" },
+  { name: "اسما حمدى على السید", access_code: "A115", image_url: "" },
+  { name: "اسماء السید ابراھیم عمر", access_code: "A116", image_url: "" },
+  { name: "أسماء السید أحمد", access_code: "A117", image_url: "" },
+  { name: "اسماء بلال محمد عبد الحمید", access_code: "A118", image_url: "" },
+  { name: "اسماء جمیل محمد جمیل", access_code: "A119", image_url: "" },
+  { name: "أسماء حامد شفیق عبد الخالق", access_code: "A120", image_url: "" },
+  { name: "أسماء حامد عطیة", access_code: "A121", image_url: "" },
+  { name: "أسماء عاطف إبراھیم مغازي", access_code: "A122", image_url: "" },
+  { name: "أسماء عاطف محمد", access_code: "A123", image_url: "" },
+  { name: "أسماء عبداللھ إدریس", access_code: "A124", image_url: "" },
+  { name: "اسماء علاء السید عبد النبي", access_code: "A125", image_url: "" },
+  { name: "أسماء فیصل محمد", access_code: "A126", image_url: "" },
+  { name: "أسماء ماجد عطوه", access_code: "A127", image_url: "" },
+  { name: "أسماء محمد أحمد عبد الواحد", access_code: "A128", image_url: "" },
+  { name: "اسماء محمد السعید", access_code: "A129", image_url: "" },
+  { name: "أسماء محمد جمعة محمد", access_code: "A130", image_url: "" },
+  { name: "اسماء محمد عبد السمیع", access_code: "A131", image_url: "" },
+  { name: "أسماء محمد على", access_code: "A132", image_url: "" },
+  { name: "أسماء ھاشم إبراھیم", access_code: "A133", image_url: "" },
+  { name: "اسماء ھاني فرید علي", access_code: "A134", image_url: "" },
+  { name: "أسماء وائل عوض", access_code: "A135", image_url: "" },
+  { name: "اسیل اسامھ محمد علي", access_code: "A136", image_url: "" },
+  { name: "أشجان عبدالھادى محمد", access_code: "A137", image_url: "" },
+  { name: "اشرف سعد محمد سراج", access_code: "A138", image_url: "" },
+  { name: "اكرم طاھر السید", access_code: "A139", image_url: "" },
+  { name: "اكرم محمد عزایم", access_code: "A140", image_url: "" },
+  { name: "الاء احمد سلیمان حماد", access_code: "A141", image_url: "" },
+  { name: "الاء اسامھ محمد", access_code: "A142", image_url: "" },
+  { name: "الاء انور فؤاد طھ", access_code: "A143", image_url: "" },
+  { name: "الاء رضا محمد", access_code: "A144", image_url: "" },
+  { name: "الاء علي حسین حسین", access_code: "A145", image_url: "" },
+  { name: "الاء فتح الرحمن السعید", access_code: "A146", image_url: "" },
+  { name: "الاء محمد حسن محمد", access_code: "A147", image_url: "" },
+  { name: "الاء محمد متولى محمد", access_code: "A148", image_url: "" },
+  { name: "الاء محمود محمد احمد", access_code: "A149", image_url: "" },
+  { name: "الزھراء السید جمعھ", access_code: "A150", image_url: "" },
+  { name: "الزھراء عصام", access_code: "A151", image_url: "" },
+  { name: "السید ابراھیم السید", access_code: "A152", image_url: "" },
+  { name: "السید احمد السید احمد", access_code: "A153", image_url: "" },
+  { name: "السید خالد مطاوع احمد", access_code: "A154", image_url: "" },
+  { name: "السید صلاح الغریب", access_code: "A155", image_url: "" },
+  { name: "السید محمد السید محمد", access_code: "A156", image_url: "" },
+  { name: "السید نبیل السید العدوى", access_code: "A157", image_url: "" },
+  { name: "السیده جمال عبداللھ", access_code: "A158", image_url: "" },
+  { name: "الشیماء السید المتولي", access_code: "A159", image_url: "" },
+  { name: "الشیماء أیمن ھاشم احمد", access_code: "A160", image_url: "" },
+  { name: "الشیماء محمود على", access_code: "A161", image_url: "" },
+  { name: "ألفت أحمد محمد", access_code: "A162", image_url: "" },
+  { name: "الھام احمد احمد احمد", access_code: "A163", image_url: "" },
+  { name: "امال احمد حمدي محمد", access_code: "A164", image_url: "" },
+  { name: "أمال محمد حامد محمد", access_code: "A165", image_url: "" },
+  { name: "أمال وجیھ احمد", access_code: "A166", image_url: "" },
+  { name: "أماني أشرف مسعد جبر", access_code: "A167", image_url: "" },
+  { name: "اماني السید محمد", access_code: "A168", image_url: "" },
+  { name: "أمانى حسن السید محمد", access_code: "A169", image_url: "" },
+  { name: "اماني رزق حسن شحاتة", access_code: "A170", image_url: "" },
+  { name: "أمانى رضا عطیھ عبد الجلیل", access_code: "A171", image_url: "" },
+  { name: "اماني مجدي فرید الزیني", access_code: "A172", image_url: "" },
+  { name: "امجد اشرف الامام علي", access_code: "A173", image_url: "" },
+  { name: "امل احمد عبد المنعم", access_code: "A174", image_url: "" },
+  { name: "امل احمد محمد", access_code: "A175", image_url: "" },
+  { name: "أمل أشرف شاكر السید", access_code: "A176", image_url: "" },
+  { name: "أمل أشرف مسعد جبر", access_code: "A177", image_url: "" },
+  { name: "امل رزق عبدالفتاح", access_code: "A178", image_url: "" },
+  { name: "امل عبده محمد مجاھد", access_code: "A179", image_url: "" },
+  { name: "امل عماد ابوالعطا", access_code: "A180", image_url: "" },
+  { name: "أمل ھاني عبد العزیز", access_code: "A181", image_url: "" },
+  { name: "امنھ عبدالعزیز محمود", access_code: "A182", image_url: "" },
+  { name: "أمنیة ماھر أبو الفرح", access_code: "A183", image_url: "" },
+  { name: "أمنیة محمد السعید محمد", access_code: "A184", image_url: "" },
+  { name: "امنیھ السید كامل السید", access_code: "A185", image_url: "" },
+  { name: "أمنیھ السید محمد صبري", access_code: "A186", image_url: "" },
+  { name: "امنیھ تامر مصباح", access_code: "A187", image_url: "" },
+  { name: "امنیھ سعد زغلول محمد", access_code: "A188", image_url: "" },
+  { name: "أمنیھ غریب محمد", access_code: "A189", image_url: "" },
+  { name: "امنیھ محمد البكري احمد", access_code: "A190", image_url: "" },
+  { name: "امنیھ ھاني مصطفي", access_code: "A191", image_url: "" },
+  { name: "أمیر محمد جلال ابراھیم", access_code: "A192", image_url: "" },
+  { name: "أمیرة السید صالح عید", access_code: "A193", image_url: "" },
+  { name: "أمیرة رائد عبدالرازق", access_code: "A194", image_url: "" },
+  { name: "أمیرة صلاح شلبي شلبي", access_code: "A195", image_url: "" },
+  { name: "أمیرة مصطفي جوده", access_code: "A196", image_url: "" },
+  { name: "أمیرة یاسر محمد النبوي", access_code: "A197", image_url: "" },
+  { name: "امیره احمد رجب", access_code: "A198", image_url: "" },
+  { name: "امیره السعید السید محمد", access_code: "A199", image_url: "" },
+  { name: "امیره حماده محمد سالم", access_code: "A200", image_url: "" },
+  { name: "امیره سامي سلامھ", access_code: "A201", image_url: "" },
+  { name: "أمیره طرزان عباس", access_code: "A202", image_url: "" },
+  { name: "أمیره طلعت رشاد", access_code: "A203", image_url: "" },
+  { name: "أمیره فتحى الوھیدى", access_code: "A204", image_url: "" },
+  { name: "امیره ماھر شفیق محمد", access_code: "A205", image_url: "" },
+  { name: "امیره محمود احمد عبد الحمید", access_code: "A206", image_url: "" },
+  { name: "أمیره نصحي حسن", access_code: "A207", image_url: "" },
+  { name: "أمینھ عاطف مرسي", access_code: "A208", image_url: "" },
+  { name: "انتصار محمد السید احمد", access_code: "A209", image_url: "" },
+  { name: "انجي احمد احمد محمد", access_code: "A210", image_url: "" },
+  { name: "إنچي ولید مصطفى", access_code: "A211", image_url: "" },
+  { name: "ایة احمد منصور", access_code: "A212", image_url: "" },
+  { name: "ایة أحمد ودیع الدسوقى", access_code: "A213", image_url: "" },
+  { name: "ایة السید احمد كشك", access_code: "A214", image_url: "" },
+  { name: "أیة طارق أبو النصر", access_code: "A215", image_url: "" },
+  { name: "أیة عبدالفتاح محمود", access_code: "A216", image_url: "" },
+  { name: "ایمان احمد عبدالغني", access_code: "A217", image_url: "" },
+  { name: "ایمان احمد محمود", access_code: "A218", image_url: "" },
+  { name: "ایمان ادیب الطاھري", access_code: "A219", image_url: "" },
+  { name: "إیمان السید الشحات", access_code: "A220", image_url: "" },
+  { name: "إیمان حسین الشافعي", access_code: "A221", image_url: "" },
+  { name: "ایمان خالد رزق احمد", access_code: "A222", image_url: "" },
+  { name: "ایمان خالد محمد", access_code: "A223", image_url: "" },
+  { name: "إیمان رزق نبیھ السید", access_code: "A224", image_url: "" },
+  { name: "ایمان رمزي محمد", access_code: "A225", image_url: "" },
+  { name: "ایمان سامي محمد", access_code: "A226", image_url: "" },
+  { name: "ایمان عادل على السعید", access_code: "A227", image_url: "" },
+  { name: "إیمان عبده مصطفى", access_code: "A228", image_url: "" },
+  { name: "ایمان عصام العدل", access_code: "A229", image_url: "" },
+  { name: "إیمان محمد محمد عبد الغني", access_code: "A230", image_url: "" },
+  { name: "ایمان محمود", access_code: "A231", image_url: "" },
+  { name: "ایمان محمود محمد", access_code: "A232", image_url: "" },
+  { name: "ایمان ناصر خلیفھ", access_code: "A233", image_url: "" },
+  { name: "ایمان یسرى محمد على", access_code: "A234", image_url: "" },
+  { name: "ایمان یسري محمود", access_code: "A235", image_url: "" },
+  { name: "ایناس خالد عبد الغفار", access_code: "A236", image_url: "" },
+  { name: "ایھ العربي محمد جمعھ", access_code: "A237", image_url: "" },
+  { name: "ایھ علي محمد علي", access_code: "A238", image_url: "" },
+  { name: "ایھ محسن أحمد علي", access_code: "A239", image_url: "" },
+  { name: "ایھ محمد المتولي محمد", access_code: "A240", image_url: "" },
+  { name: "ایھ محمد طلبھ حافظ", access_code: "A241", image_url: "" },
+  { name: "ٱلاء عبد الرحمن محمد", access_code: "A242", image_url: "" },
+  { name: "باسل حسنى على", access_code: "B243", image_url: "" },
+  { name: "بثینھ محمد محمد عبد الغنى", access_code: "B244", image_url: "" },
+  { name: "بسملة ابراھیم كامل", access_code: "B245", image_url: "" },
+  { name: "بسملھ وائل محمود عبده", access_code: "B246", image_url: "" },
+  { name: "بسمھ احمد علي ابوالوفا", access_code: "B247", image_url: "" },
+  { name: "بسمھ السید محمد عبد الحمید", access_code: "B248", image_url: "" },
+  { name: "بسمھ رضا عبدالملك", access_code: "B249", image_url: "" },
+  { name: "بسمھ ناصر عبد الشافي", access_code: "B250", image_url: "" },
+  { name: "بسمھ ھاني محمد احمد", access_code: "B251", image_url: "" },
+  { name: "بسنت أحمد مراد راغب", access_code: "B252", image_url: "" },
+  { name: "بسنت السید شعبان", access_code: "B253", image_url: "" },
+  { name: "بسنت السید محمد موسي", access_code: "B254", image_url: "" },
+  { name: "بسنت خالد السید السید", access_code: "B255", image_url: "" },
+  { name: "بسنت عبد الحمید محمد", access_code: "B256", image_url: "" },
+  { name: "بسنت محمد صفوت بكر", access_code: "B257", image_url: "" },
+  { name: "بسنت محمد علي", access_code: "B258", image_url: "" },
+  { name: "تامر حسام السید الباز", access_code: "T259", image_url: "" },
+  { name: "تسنیم وائل طھ محمد", access_code: "T260", image_url: "" },
+  { name: "تیسیر الشربیني عبد الرحمن", access_code: "T261", image_url: "" },
+  { name: "جھاد الرفاعي فاروق", access_code: "J262", image_url: "" },
+  { name: "حاتم ایسم محمد مملوك", access_code: "H263", image_url: "" },
+  { name: "حازم محمود السید", access_code: "H264", image_url: "" },
+  { name: "حبیبة احمد محمد احمد", access_code: "H265", image_url: "" },
+  { name: "حبیبھ اكرامي احمد موسى", access_code: "H266", image_url: "" },
+  { name: "حبیبھ عبدالناصر محمد", access_code: "H267", image_url: "" },
+  { name: "حسناء ایمن علي ربیع", access_code: "H268", image_url: "" },
+  { name: "حسناء حسام عزت أحمد", access_code: "H269", image_url: "" },
+  { name: "حسناء یاسر فتح اللھ", access_code: "H270", image_url: "" },
+  { name: "حنان ربیع مصطفى", access_code: "H271", image_url: "" },
+  { name: "حنان سامي ابو الفرج", access_code: "H272", image_url: "" },
+  { name: "حنان طارق عبدالجلیل", access_code: "H273", image_url: "" },
+  { name: "حنان مصطفى ثروت", access_code: "H274", image_url: "" },
+  { name: "حنین احمد الرفاعي", access_code: "H275", image_url: "" },
+  { name: "حنین الحاج احمد السعید", access_code: "H276", image_url: "" },
+  { name: "حنین عاطف مسعد", access_code: "H277", image_url: "" },
+  { name: "حنین محمد فتحي", access_code: "H278", image_url: "" },
+  { name: "حنین مختار یوسف غانم", access_code: "H279", image_url: "" },
+  { name: "حنین وائل عبدالعزیز", access_code: "H280", image_url: "" },
+  { name: "حوریھ السید حامد", access_code: "H281", image_url: "" },
+  { name: "حیاة احمد حسین إبراھیم", access_code: "H282", image_url: "" },
+  { name: "خالد إبراھیم صادق", access_code: "KH283", image_url: "" },
+  { name: "خالد رضا علي عید", access_code: "KH284", image_url: "" },
+  { name: "خالد رمزي محمد علي", access_code: "KH285", image_url: "" },
+  { name: "خالد عبد الھادي محمد", access_code: "KH286", image_url: "" },
+  { name: "خدیجة جمال انور", access_code: "KH287", image_url: "" },
+  { name: "خلود إبراھیم حموده", access_code: "KH288", image_url: "" },
+  { name: "خلود الدداموني فاروق", access_code: "KH289", image_url: "" },
+  { name: "خلود بھاء عبدالحمید", access_code: "KH290", image_url: "" },
+  { name: "خلود جمعة عبد النبي", access_code: "KH291", image_url: "" },
+  { name: "خلود خالد أحمد إبراھیم", access_code: "KH292", image_url: "" },
+  { name: "خلود لطفي كامل احمد", access_code: "KH293", image_url: "" },
+  { name: "خلود مختار یسن محمد", access_code: "KH294", image_url: "" },
+  { name: "خلود وائل حماده محمد", access_code: "KH295", image_url: "" },
+  { name: "دالیا سمیر السید محمد", access_code: "D296", image_url: "" },
+  { name: "دالیا على الدسوقى على", access_code: "D297", image_url: "" },
+  { name: "دالیا محمد عبد اللطیف", access_code: "D298", image_url: "" },
+  { name: "دالیا محمد عبده منسي", access_code: "D299", image_url: "" },
+  { name: "دالیا مصطفى عبدالقادر", access_code: "D300", image_url: "" },
+  { name: "دالیا ناصر محمود", access_code: "D301", image_url: "" },
+  { name: "دالیا نصر السید السید", access_code: "D302", image_url: "" },
+  { name: "دالیا نصر محمد جبر", access_code: "D303", image_url: "" },
+  { name: "دعاء أحمد محمد محمود", access_code: "D304", image_url: "" },
+  { name: "دعاء خیري محمد", access_code: "D305", image_url: "" },
+  { name: "دعاء طارق سعد راشد", access_code: "D306", image_url: "" },
+  { name: "دعاء محمد احمد احمد", access_code: "D307", image_url: "" },
+  { name: "دعاء محمد فرحات", access_code: "D308", image_url: "" },
+  { name: "دنیا انور السادات احمد", access_code: "D309", image_url: "" },
+  { name: "دنیا أنور أنور رشوان", access_code: "D310", image_url: "" },
+  { name: "دنیا جمال أبوزید عبد اللطیف", access_code: "D311", image_url: "" },
+  { name: "دنیا حازم الشحات حامد", access_code: "D312", image_url: "" },
+  { name: "دنیا حماده احمد", access_code: "D313", image_url: "" },
+  { name: "دنیا خالد ابراھیم جابر", access_code: "D314", image_url: "" },
+  { name: "دنیا رضوان عبداللھ", access_code: "D315", image_url: "" },
+  { name: "دنیا عبد الناصر حسین", access_code: "D316", image_url: "" },
+  { name: "دنیا عبداللھ یونس عنتر", access_code: "D317", image_url: "" },
+  { name: "دنیا مجدي شعبان محمد", access_code: "D318", image_url: "" },
+  { name: "دنیا مجدي عبد الحمید", access_code: "D319", image_url: "" },
+  { name: "دنیا ھشام محمد السید", access_code: "D320", image_url: "" },
+  { name: "دینا اشرف طاھر نعمان", access_code: "D321", image_url: "" },
+  { name: "دینا خالد السید عبد العلیم", access_code: "D322", image_url: "" },
+  { name: "دینا عبداللھ عبداللھ", access_code: "D323", image_url: "" },
+  { name: "دینا محمد السید محمد", access_code: "D324", image_url: "" },
+  { name: "دینا محمد عیسي محمد", access_code: "D325", image_url: "" },
+  { name: "رانیا علي احمد علي", access_code: "R326", image_url: "" },
+  { name: "رؤي اشرف محمد", access_code: "R327", image_url: "" },
+  { name: "رباب احمد عبداللھ جاد", access_code: "R328", image_url: "" },
+  { name: "رباب ایمن احمد", access_code: "R329", image_url: "" },
+  { name: "ربیع حسن على حسن", access_code: "R330", image_url: "" },
+  { name: "ربیعھ حجازي صبره", access_code: "R331", image_url: "" },
+  { name: "رحاب ابراھیم فوزي", access_code: "R332", image_url: "" },
+  { name: "رحمة عوض محمد", access_code: "R333", image_url: "" },
+  { name: "رحمة فرید متولي احمد", access_code: "R334", image_url: "" },
+  { name: "رحمة محمد أحمد", access_code: "R335", image_url: "" },
+  { name: "رحمھ أحمد مصلح محمد", access_code: "R336", image_url: "" },
+  { name: "رحمھ الرفاعي جمال", access_code: "R337", image_url: "" },
+  { name: "رحمھ السید المتولي", access_code: "R338", image_url: "" },
+  { name: "رحمھ السید سعد جاد", access_code: "R339", image_url: "" },
+  { name: "رحمھ السید محمد عبد الحافظ", access_code: "R340", image_url: "" },
+  { name: "رحمھ حامد حسین احمد", access_code: "R341", image_url: "" },
+  { name: "رحمھ رضا محمد رفعت", access_code: "R342", image_url: "" },
+  { name: "رحمھ سمیر شوقي عبد السلام", access_code: "R343", image_url: "" },
+  { name: "رحمھ محمد السید علي", access_code: "R344", image_url: "" },
+  { name: "رحمھ محمد سید أحمد", access_code: "R345", image_url: "" },
+  { name: "رحمھ محمود عبد الجید", access_code: "R346", image_url: "" },
+  { name: "رحمھ معوض محمد", access_code: "R347", image_url: "" },
+  { name: "رحمھ ناصر جمیل", access_code: "R348", image_url: "" },
+  { name: "رشا احمد احمد رزق", access_code: "R349", image_url: "" },
+  { name: "رشا أحمد عبداللھ", access_code: "R350", image_url: "" },
+  { name: "رشا كمال ابوطالب", access_code: "R351", image_url: "" },
+  { name: "رضوي محمود نجیب", access_code: "R352", image_url: "" },
+  { name: "رضوى معوض مسعد", access_code: "R353", image_url: "" },
+  { name: "رغده عطیھ ابراھیم سالم", access_code: "R354", image_url: "" },
+  { name: "رفیدة احمد رأفت", access_code: "R355", image_url: "" },
+  { name: "رقیة عبدالكریم", access_code: "R356", image_url: "" },
+  { name: "رقیھ عبد الفتاح", access_code: "R357", image_url: "" },
+  { name: "رقیھ عبداللھ علي", access_code: "R358", image_url: "" },
+  { name: "رمضان أحمد رمضان", access_code: "R359", image_url: "" },
+  { name: "رنا ابراھیم صالح", access_code: "R360", image_url: "" },
+  { name: "رنا الباز عبداللطیف", access_code: "R361", image_url: "" },
+  { name: "رنا أیمن رفعت أحمد", access_code: "R362", image_url: "" },
+  { name: "رنا حمدي محمد علي", access_code: "R363", image_url: "" },
+  { name: "رنا حمدي محمد محمد", access_code: "R364", image_url: "" },
+  { name: "رنا طارق محمد السعید", access_code: "R365", image_url: "" },
+  { name: "رنا عصام كمال حسن", access_code: "R366", image_url: "" },
+  { name: "رنا نصار حسن عبد الحمید", access_code: "R367", image_url: "" },
+  { name: "رندا یاسر البشیر", access_code: "R368", image_url: "" },
+  { name: "روان أحمد مصطفي", access_code: "R369", image_url: "" },
+  { name: "روان أشرف محمد", access_code: "R370", image_url: "" },
+  { name: "روان السید حامد", access_code: "R371", image_url: "" },
+  { name: "روان أیمن صابر", access_code: "R372", image_url: "" },
+  { name: "روان صبرى النادى", access_code: "R373", image_url: "" },
+  { name: "روان عبد المنعم خلیل", access_code: "R374", image_url: "" },
+  { name: "روان عصام كمال حسن", access_code: "R375", image_url: "" },
+  { name: "روان علاء الخضري", access_code: "R376", image_url: "" },
+  { name: "روان علاء السید محمود", access_code: "R377", image_url: "" },
+  { name: "روان غازي احمد", access_code: "R378", image_url: "" },
+  { name: "روان ماھر احمد محمود", access_code: "R379", image_url: "" },
+  { name: "روان محمد ابراھیم", access_code: "R380", image_url: "" },
+  { name: "روان محمد احمد", access_code: "R381", image_url: "" },
+  { name: "روان محمد حسین", access_code: "R382", image_url: "" },
+  { name: "روان محمد عبداللطیف", access_code: "R383", image_url: "" },
+  { name: "رودینھ احمد احمد", access_code: "R384", image_url: "" },
+  { name: "رونا السید السید النبوي", access_code: "R385", image_url: "" },
+  { name: "روینھ مصطفي حامد", access_code: "R386", image_url: "" },
+  { name: "ریم احمد فرج فتحي", access_code: "R387", image_url: "" },
+  { name: "ریم جاد العشرى", access_code: "R388", image_url: "" },
+  { name: "ریم حمدي محمد احمد", access_code: "R389", image_url: "" },
+  { name: "ریم طارق عبد الباري", access_code: "R390", image_url: "" },
+  { name: "ریم محمد عبد العال", access_code: "R391", image_url: "" },
+  { name: "رینال عبدالغفار حسین", access_code: "R392", image_url: "" },
+  { name: "ریھام أحمد محمود محمد", access_code: "R393", image_url: "" },
+  { name: "ریھام السید یسن", access_code: "R394", image_url: "" },
+  { name: "زھراء السید منصور", access_code: "Z395", image_url: "" },
+  { name: "زھراء رضا عبد الھادي", access_code: "Z396", image_url: "" },
+  { name: "زھراء عبداللطیف", access_code: "Z397", image_url: "" },
+  { name: "زیاد عبدالناصر", access_code: "Z398", image_url: "" },
+  { name: "زیاد محمد حامد السید", access_code: "Z399", image_url: "" },
+  { name: "زینب السید شعبان عبد العال", access_code: "Z400", image_url: "" },
+  { name: "زینب الھادي السعید عبد الفتاح", access_code: "Z401", image_url: "" },
+  { name: "زینب انیس منصور", access_code: "Z402", image_url: "" },
+  { name: "زینب صبح محمود", access_code: "Z403", image_url: "" },
+  { name: "زینب عبد الرازق", access_code: "Z404", image_url: "" },
+  { name: "زینب عبدالمنعم احمد", access_code: "Z405", image_url: "" },
+  { name: "زینب على على محمد", access_code: "Z406", image_url: "" },
+  { name: "زینب محمد عبدالحمید", access_code: "Z407", image_url: "" },
+  { name: "سارة رضا على رجب", access_code: "S408", image_url: "" },
+  { name: "سارة شفیق جاد رزق", access_code: "S409", image_url: "" },
+  { name: "سارة عبدالرحیم محمد", access_code: "S410", image_url: "" },
+  { name: "ساره اكرم علي احمد", access_code: "S411", image_url: "" },
+  { name: "ساره جمال أنور إبراھیم", access_code: "S412", image_url: "" },
+  { name: "ساره خالد فتحي زاید", access_code: "S413", image_url: "" },
+  { name: "ساره خالد محمد السید", access_code: "S414", image_url: "" },
+  { name: "ساره رضا احمد السید", access_code: "S415", image_url: "" },
+  { name: "ساره سعد الدین محمد", access_code: "S416", image_url: "" },
+  { name: "ساره علاء الدین عبد المنعم", access_code: "S417", image_url: "" },
+  { name: "ساره محمد الھادي عبد الفتاح", access_code: "S418", image_url: "" },
+  { name: "ساره محمود الشربیني", access_code: "S419", image_url: "" },
+  { name: "ساره ناصر رجب", access_code: "S420", image_url: "" },
+  { name: "سامیھ السید محمد السعید", access_code: "S421", image_url: "" },
+  { name: "سامیھ ماجدي عبدالعزیز", access_code: "S422", image_url: "" },
+  { name: "سحر عبدالمقصود محمد", access_code: "S423", image_url: "" },
+  { name: "سعاد محمد محمد عبد الباقي", access_code: "S424", image_url: "" },
+  { name: "سلسبیل محسن عبده", access_code: "S425", image_url: "" },
+  { name: "سلمي ابوالنصر نذیر", access_code: "S426", image_url: "" },
+  { name: "سلمى أحمد مستجیر", access_code: "S427", image_url: "" },
+  { name: "سلمي رضا عبدالعزیز", access_code: "S428", image_url: "" },
+  { name: "سلمي سعد عبدالحق", access_code: "S429", image_url: "" },
+  { name: "سلمى صفوان مشرى", access_code: "S430", image_url: "" },
+  { name: "سلمي مجدي السید", access_code: "S431", image_url: "" },
+  { name: "سلمى محمد السید على", access_code: "S432", image_url: "" },
+  { name: "سلمي محمد محمد كامل", access_code: "S433", image_url: "" },
+  { name: "سلوي رضا سید سلامة", access_code: "S434", image_url: "" },
+  { name: "سما على عبد الخالق", access_code: "S435", image_url: "" },
+  { name: "سماء السعید محمد", access_code: "S436", image_url: "" },
+  { name: "سماء محمد السید البدوي", access_code: "S437", image_url: "" },
+  { name: "سماح السید محمد علي", access_code: "S438", image_url: "" },
+  { name: "سماح عبد الرحمن جوده", access_code: "S439", image_url: "" },
+  { name: "سماح محمد صبري", access_code: "S440", image_url: "" },
+  { name: "سمر أنور غریب", access_code: "S441", image_url: "" },
+  { name: "سمر سامح محمد", access_code: "S442", image_url: "" },
+  { name: "سمر عبد الحلیم حافظ", access_code: "S443", image_url: "" },
+  { name: "سمر محمد بدیع أحمد", access_code: "S444", image_url: "" },
+  { name: "سمیة أحمد عبد العزیز", access_code: "S445", image_url: "" },
+  { name: "سمیھ محمد اسماعیل", access_code: "S446", image_url: "" },
+  { name: "سھیر عبد الحمید السید", access_code: "S447", image_url: "" },
+  { name: "سھیر عبدالبدیع محمد", access_code: "S448", image_url: "" },
+  { name: "سھیر عمر محمد عمر", access_code: "S449", image_url: "" },
+  { name: "سھیلة أحمد محمود عبد السلام", access_code: "S450", image_url: "" },
+  { name: "سھیلة سامح رشاد", access_code: "S451", image_url: "" },
+  { name: "سوزان عماد محسن", access_code: "S452", image_url: "" },
+  { name: "سوسان اسامھ محمود", access_code: "S453", image_url: "" },
+  { name: "سومھ احمد حلمى محمد", access_code: "S454", image_url: "" },
+  { name: "سیف رضا علي حجاج", access_code: "S455", image_url: "" },
+  { name: "شروق أحمد بدوي أحمد", access_code: "SH456", image_url: "" },
+  { name: "شروق اشرف محفوظ", access_code: "SH457", image_url: "" },
+  { name: "شروق عصام رمضان", access_code: "SH458", image_url: "" },
+  { name: "شروق علاء ابراھیم", access_code: "SH459", image_url: "" },
+  { name: "شروق فایز شلبى السید", access_code: "SH460", image_url: "" },
+  { name: "شروق محسن المدني", access_code: "SH461", image_url: "" },
+  { name: "شروق محمد سید احمد", access_code: "SH462", image_url: "" },
+  { name: "شروق محمود علي محسن", access_code: "SH463", image_url: "" },
+  { name: "شروق ناصر شحاتھ", access_code: "SH464", image_url: "" },
+  { name: "شروق ناصر محمود", access_code: "SH465", image_url: "" },
+  { name: "شروق نصر الدین", access_code: "SH466", image_url: "" },
+  { name: "شروق یاسر مأمون فرج", access_code: "SH467", image_url: "" },
+  { name: "شھد أحمد سعد محمد", access_code: "SH468", image_url: "" },
+  { name: "شھد السید عبدالعزیز", access_code: "SH469", image_url: "" },
+  { name: "شھد حسین مصطفى", access_code: "SH470", image_url: "" },
+  { name: "شھد خالد مصطفي", access_code: "SH471", image_url: "" },
+  { name: "شھد صبحي عبدالھادي", access_code: "SH472", image_url: "" },
+  { name: "شھد صبحي مصطفى", access_code: "SH473", image_url: "" },
+  { name: "شھد عبد الفتاح ابراھیم", access_code: "SH474", image_url: "" },
+  { name: "شھد عوض إبراھیم", access_code: "SH475", image_url: "" },
+  { name: "شھد مجدي المھدي طھ", access_code: "SH476", image_url: "" },
+  { name: "شھد محمد السید على", access_code: "SH477", image_url: "" },
+  { name: "شھد محمد الشحات", access_code: "SH478", image_url: "" },
+  { name: "شھد محمد عبداللھ محمد", access_code: "SH479", image_url: "" },
+  { name: "شھد ولید محمد الریس", access_code: "SH480", image_url: "" },
+  { name: "شیرین الحربى محمد", access_code: "SH481", image_url: "" },
+  { name: "شیرین محمود شاھین", access_code: "SH482", image_url: "" },
+  { name: "شیماء ابراھیم محمود", access_code: "SH483", image_url: "" },
+  { name: "شیماء ربیع فایز", access_code: "SH484", image_url: "" },
+  { name: "شیماء سعد حسین حسن", access_code: "SH485", image_url: "" },
+  { name: "شیماء صدقي حسین", access_code: "SH486", image_url: "" },
+  { name: "شیماء طارق محمد", access_code: "SH487", image_url: "" },
+  { name: "شیماء عبد السلام السید", access_code: "SH488", image_url: "" },
+  { name: "شیماء محمد احمد", access_code: "SH489", image_url: "" },
+  { name: "شیماء مسعد توكل حامد", access_code: "SH490", image_url: "" },
+  { name: "شیماء مصباح المندوه", access_code: "SH491", image_url: "" },
+  { name: "شیماء یوسف على محمد", access_code: "SH492", image_url: "" },
+  { name: "صباح أمین محمد عبد المقصود", access_code: "S493", image_url: "" },
+  { name: "صفا موسي حمزاوي", access_code: "S494", image_url: "" },
+  { name: "صفا یاسر احمد علي", access_code: "S495", image_url: "" },
+  { name: "صفاء حسن عبده السید", access_code: "S496", image_url: "" },
+  { name: "ضحى محمد عبدالرؤف", access_code: "D497", image_url: "" },
+  { name: "ضحى محمد عبده عبد القادر", access_code: "D498", image_url: "" },
+  { name: "ضحي یوسف صبح", access_code: "D499", image_url: "" },
+  { name: "طھ محمد محمد الشحات", access_code: "T500", image_url: "" },
+  { name: "عائشھ حسین عبدالحلیم", access_code: "A501", image_url: "" },
+  { name: "عامره السید عوض", access_code: "A502", image_url: "" },
+  { name: "عبدالحمید ابراھیم", access_code: "A503", image_url: "" },
+  { name: "عبدالرازق أحمد یحي", access_code: "A504", image_url: "" },
+  { name: "عبدالرحمن یاسر فؤاد", access_code: "A505", image_url: "" },
+  { name: "عبداللھ محمد السعید", access_code: "A506", image_url: "" },
+  { name: "عبداللھ محمود ابراھیم", access_code: "A507", image_url: "" },
+  { name: "عبداللھ محمود راشد", access_code: "A508", image_url: "" },
+  { name: "عبدالھادي محمد", access_code: "A509", image_url: "" },
+  { name: "عبیر أحمد خلیل السید", access_code: "A510", image_url: "" },
+  { name: "عبیر العراقي حافظ", access_code: "A511", image_url: "" },
+  { name: "عبیر محمد سعد طاھر", access_code: "A512", image_url: "" },
+  { name: "عبیر محمود رشاد", access_code: "A513", image_url: "" },
+  { name: "عبیر میسره محمد", access_code: "A514", image_url: "" },
+  { name: "عرفات موسي عرفات", access_code: "A515", image_url: "" },
+  { name: "عزة سامح محمد فاید", access_code: "A516", image_url: "" },
+  { name: "عزة وفیق فرحات ابو العنین", access_code: "A517", image_url: "" },
+  { name: "عزه اشرف محمود", access_code: "A518", image_url: "" },
+  { name: "عزه الأحمدي محمد", access_code: "A519", image_url: "" },
+  { name: "عزه شریف القطب", access_code: "A520", image_url: "" },
+  { name: "عزه عثمان محمد", access_code: "A521", image_url: "" },
+  { name: "عزه عماد محمد محمد", access_code: "A522", image_url: "" },
+  { name: "عزه محمد عبدالحي علي", access_code: "A523", image_url: "" },
+  { name: "عزه محمود علي الدین", access_code: "A524", image_url: "" },
+  { name: "عصام محمد السید على", access_code: "A525", image_url: "" },
+  { name: "عفاف محمد محمود", access_code: "A526", image_url: "" },
+  { name: "علا جمال محمد السعید", access_code: "A527", image_url: "" },
+  { name: "علا رضا المرسي", access_code: "A528", image_url: "" },
+  { name: "علي بن عبداللھ بن عیسى", access_code: "A529", image_url: "" },
+  { name: "علي بن عیسى المقبقب", access_code: "A530", image_url: "" },
+  { name: "علیاء شعبان ابو شبانھ", access_code: "A531", image_url: "" },
+  { name: "علیاء محمد حلمي عثمان", access_code: "A532", image_url: "" },
+  { name: "عمار عطیھ رضا", access_code: "A533", image_url: "" },
+  { name: "عمر احمد ادري", access_code: "A534", image_url: "" },
+  { name: "عمر السید السید", access_code: "A535", image_url: "" },
+  { name: "عمر عادل احمد الملط", access_code: "A536", image_url: "" },
+  { name: "عمر عبد المنعم سمیر", access_code: "A537", image_url: "" },
+  { name: "عمر فتحي عبدالحمید", access_code: "A538", image_url: "" },
+  { name: "عمرو خالد محمد", access_code: "A539", image_url: "" },
+  { name: "عمرو رجب السید رجب", access_code: "A540", image_url: "" },
+  { name: "عمرو عادل مسعد محمد", access_code: "A541", image_url: "" },
+  { name: "عمرو ماجد نعمان السید", access_code: "A542", image_url: "" },
+  { name: "عمرو محسن عبد الستار", access_code: "A543", image_url: "" },
+  { name: "عمرو محمد حمزه", access_code: "A544", image_url: "" },
+  { name: "عمرو محمد عبدالعزیز", access_code: "A545", image_url: "" },
+  { name: "عمرو محمد محمود", access_code: "A546", image_url: "" },
+  { name: "عوض حسن الطیب", access_code: "A547", image_url: "" },
+  { name: "غاده اشرف محمد", access_code: "G548", image_url: "" },
+  { name: "غاده عمرو رزق", access_code: "G549", image_url: "" },
+  { name: "غاده محمد ابراھیم", access_code: "G550", image_url: "" },
+  { name: "غاده محمود صابر", access_code: "G551", image_url: "" },
+  { name: "غاده محمود عبدالرازق", access_code: "G552", image_url: "" },
+  { name: "غدیر یحي منیر فرحات", access_code: "G553", image_url: "" },
+  { name: "فاتن احمد محمد", access_code: "F554", image_url: "" },
+  { name: "فارس محمد محمد فھیم", access_code: "F555", image_url: "" },
+  { name: "فاطمة احمد حسن احمد", access_code: "F556", image_url: "" },
+  { name: "فاطمة الزھراء أشرف", access_code: "F557", image_url: "" },
+  { name: "فاطمة السید علي", access_code: "F558", image_url: "" },
+  { name: "فاطمة الشربینى صدیق", access_code: "F559", image_url: "" },
+  { name: "فاطمة جمال عبدالھادي", access_code: "F560", image_url: "" },
+  { name: "فاطمة محمد معوض", access_code: "F561", image_url: "" },
+  { name: "فاطمھ احمد محمد", access_code: "F562", image_url: "" },
+  { name: "فاطمھ أشرف محمد عبد الخالق", access_code: "F563", image_url: "" },
+  { name: "فاطمھ الزھراء ماھر", access_code: "F564", image_url: "" },
+  { name: "فاطمھ الشربیني محمد", access_code: "F565", image_url: "" },
+  { name: "فاطمھ المغازى عمر", access_code: "F566", image_url: "" },
+  { name: "فاطمھ رضا فتحي یونس", access_code: "F567", image_url: "" },
+  { name: "فاطمھ طلال رفعت", access_code: "F568", image_url: "" },
+  { name: "فاطمھ عبدالسمیع", access_code: "F569", image_url: "" },
+  { name: "فاطمھ عبدالناصر", access_code: "F570", image_url: "" },
+  { name: "فاطمھ عبدالوھاب", access_code: "F571", image_url: "" },
+  { name: "فاطمھ عوض علي السید", access_code: "F572", image_url: "" },
+  { name: "فاطمھ محمد صلاح", access_code: "F573", image_url: "" },
+  { name: "فاطمھ محمد محمد", access_code: "F574", image_url: "" },
+  { name: "فاطمھ ولید محمد صبح", access_code: "F575", image_url: "" },
+  { name: "فایز محمود فایز محمد", access_code: "F576", image_url: "" },
+  { name: "فرحھ عبد الحكیم عبد الشھید", access_code: "F577", image_url: "" },
+  { name: "فیروز علي عبده إمام", access_code: "F578", image_url: "" },
+  { name: "فیفى محمد مصطفى", access_code: "F579", image_url: "" },
+  { name: "قمر اسامھ محمد احمد", access_code: "Q580", image_url: "" },
+  { name: "كاملیا بھاء محمد", access_code: "K581", image_url: "" },
+  { name: "كرم یاسر محمد عبد الفتاح", access_code: "K582", image_url: "" },
+  { name: "كریم أحمد محمد", access_code: "K583", image_url: "" },
+  { name: "كریم السید ابراھیم", access_code: "K584", image_url: "" },
+  { name: "كریم عماد الدین علي", access_code: "K585", image_url: "" },
+  { name: "كمیل شوقي سلمان", access_code: "K586", image_url: "" },
+  { name: "لبني رضا سلامھ رزق", access_code: "L587", image_url: "" },
+  { name: "ماجدة محمد السید النقیب", access_code: "M588", image_url: "" },
+  { name: "مجمد فایق محمود", access_code: "M589", image_url: "" },
+  { name: "محمد ابراھیم عبدالملك", access_code: "M590", image_url: "" },
+  { name: "محمد إبراھیم محمد", access_code: "M591", image_url: "" },
+  { name: "محمد أحمد عرفة على", access_code: "M592", image_url: "" },
+  { name: "محمد احمد محمد على", access_code: "M593", image_url: "" },
+  { name: "محمد السعید ابراھیم", access_code: "M594", image_url: "" },
+  { name: "محمد السعید محمد", access_code: "M595", image_url: "" },
+  { name: "محمد ایمن عبد الجواد", access_code: "M596", image_url: "" },
+  { name: "محمد حسام امل الدین", access_code: "M597", image_url: "" },
+  { name: "محمد حسین ابراھیم", access_code: "M598", image_url: "" },
+  { name: "محمد حسین منیر", access_code: "M599", image_url: "" },
+  { name: "محمد حلمي احمد محمد", access_code: "M600", image_url: "" },
+  { name: "محمد خیرت السید", access_code: "M601", image_url: "" },
+  { name: "محمد رأفت ابراھیم", access_code: "M602", image_url: "" },
+  { name: "محمد ربیع مصباح", access_code: "M603", image_url: "" },
+  { name: "محمد سعد أحمد", access_code: "M604", image_url: "" },
+  { name: "محمد سعد علي ابراھیم", access_code: "M605", image_url: "" },
+  { name: "محمد سعد فتح اللھ", access_code: "M606", image_url: "" },
+  { name: "محمد شوقي سعید السید", access_code: "M607", image_url: "" },
+  { name: "محمد طلعت عبد الفتاح", access_code: "M608", image_url: "" },
+  { name: "محمد عادل السید النبوي", access_code: "M609", image_url: "" },
+  { name: "محمد عبد الجلیل عبد السمیع", access_code: "M610", image_url: "" },
+  { name: "محمد عبد المنعم عبد الرؤف", access_code: "M611", image_url: "" },
+  { name: "محمد عبدالحى حسن", access_code: "M612", image_url: "" },
+  { name: "محمد عصام السید", access_code: "M613", image_url: "" },
+  { name: "محمد عصام عبد الفتاح", access_code: "M614", image_url: "" },
+  { name: "محمد عصام عطیھ", access_code: "M615", image_url: "" },
+  { name: "محمد عطیھ علي مجاھد", access_code: "M616", image_url: "" },
+  { name: "محمد علاء احمد", access_code: "M617", image_url: "" },
+  { name: "محمد علي احمد محمد", access_code: "M618", image_url: "" },
+  { name: "محمد عماد عاطف", access_code: "M619", image_url: "" },
+  { name: "محمد عماد محمد", access_code: "M620", image_url: "" },
+  { name: "محمد عوض محمود", access_code: "M621", image_url: "" },
+  { name: "محمد مجدي احمد فھمي", access_code: "M622", image_url: "" },
+  { name: "محمد محرم احمد", access_code: "M623", image_url: "" },
+  { name: "محمد محسن عبد المحسن", access_code: "M624", image_url: "" },
+  { name: "محمد محمد عباس عبد العظیم", access_code: "M625", image_url: "" },
+  { name: "محمد محمود عبدالغني", access_code: "M626", image_url: "" },
+  { name: "محمد مصطفى علي", access_code: "M627", image_url: "" },
+  { name: "محمد ھشام فؤاد السعید", access_code: "M628", image_url: "" },
+  { name: "محمد وائل احمد محمد", access_code: "M629", image_url: "" },
+  { name: "محمد ولید السعید حامد", access_code: "M630", image_url: "" },
+  { name: "محمد ولید عبدالبدیع", access_code: "M631", image_url: "" },
+  { name: "محمد ولید محمد علي", access_code: "M632", image_url: "" },
+  { name: "محمود ابراھیم عبدالغفور", access_code: "M633", image_url: "" },
+  { name: "محمود السید السید محمد", access_code: "M634", image_url: "" },
+  { name: "محمود خالد احمد وحید", access_code: "M635", image_url: "" },
+  { name: "محمود طھ حسین", access_code: "M636", image_url: "" },
+  { name: "محمود عادل السید فھمى", access_code: "M637", image_url: "" },
+  { name: "محمود عبد القادر عبد العزیز", access_code: "M638", image_url: "" },
+  { name: "محمود كامل عبدالغني", access_code: "M639", image_url: "" },
+  { name: "محمود محمد جابر", access_code: "M640", image_url: "" },
+  { name: "محمود محمد عبدالمقصود", access_code: "M641", image_url: "" },
+  { name: "محمود مصطفي عبدالظاھر", access_code: "M642", image_url: "" },
+  { name: "محمود یسري المغاوري", access_code: "M643", image_url: "" },
+  { name: "مروان طارق عثمان", access_code: "M644", image_url: "" },
+  { name: "مروة السید بدوي محمد", access_code: "M645", image_url: "" },
+  { name: "مروه اكرم محمد حموده", access_code: "M646", image_url: "" },
+  { name: "مروه رأفت شحاتھ وھبھ", access_code: "M647", image_url: "" },
+  { name: "مروه رمضان عوض", access_code: "M648", image_url: "" },
+  { name: "مروه صلاح محمد", access_code: "M649", image_url: "" },
+  { name: "مروه محمد محمود", access_code: "M650", image_url: "" },
+  { name: "مریم ابراھیم محمد", access_code: "M651", image_url: "" },
+  { name: "مریم إبراھیم یوسف", access_code: "M652", image_url: "" },
+  { name: "مریم احمد احمد محمد", access_code: "M653", image_url: "" },
+  { name: "مریم احمد حسني عبد الغفار", access_code: "M654", image_url: "" },
+  { name: "مریم احمد راغب محمد", access_code: "M655", image_url: "" },
+  { name: "مریم احمد عبدالعزیز", access_code: "M656", image_url: "" },
+  { name: "مریم أحمد فتحي أحمد", access_code: "M657", image_url: "" },
+  { name: "مریم السید احمد الألفي", access_code: "M658", image_url: "" },
+  { name: "مریم السید السید", access_code: "M659", image_url: "" },
+  { name: "مریم السید رمضان", access_code: "M660", image_url: "" },
+  { name: "مریم السید محمد محمد", access_code: "M661", image_url: "" },
+  { name: "مریم الغریب علي", access_code: "M662", image_url: "" },
+  { name: "مریم امجد میلاد نسیم", access_code: "M663", image_url: "" },
+  { name: "مریم ثروت السید عبد العزیز", access_code: "M664", image_url: "" },
+  { name: "مریم حامد حامد عطیھ", access_code: "M665", image_url: "" },
+  { name: "مریم حسن محمد احمد", access_code: "M666", image_url: "" },
+  { name: "مریم رفیق السید غانم", access_code: "M667", image_url: "" },
+  { name: "مریم عبداللھ عبده عیسي", access_code: "M668", image_url: "" },
+  { name: "مریم عماد الدین الشحات", access_code: "M669", image_url: "" },
+  { name: "مریم عیسي صلاح", access_code: "M670", image_url: "" },
+  { name: "مریم مبروك محمد محمد", access_code: "M671", image_url: "" },
+  { name: "مریم مجدي عوض اللھ", access_code: "M672", image_url: "" },
+  { name: "مریم مجدي میخائیل", access_code: "M673", image_url: "" },
+  { name: "مریم محمد احمد", access_code: "M674", image_url: "" },
+  { name: "مریم محمد عبد النافع", access_code: "M675", image_url: "" },
+  { name: "مریم محمد عبدالمعطي", access_code: "M676", image_url: "" },
+  { name: "مریم محمد ناصر", access_code: "M677", image_url: "" },
+  { name: "مریم ممدوح سعد", access_code: "M678", image_url: "" },
+  { name: "مریم ناصر محمد عیسى", access_code: "M679", image_url: "" },
+  { name: "مریم یوسف عبده عبده", access_code: "M680", image_url: "" },
+  { name: "مشیره أشرف رشاد", access_code: "M681", image_url: "" },
+  { name: "مصطفي محمد محمد", access_code: "M682", image_url: "" },
+  { name: "مصطفي یوسف رمضان", access_code: "M683", image_url: "" },
+  { name: "ملك سعد عبد العزیز", access_code: "M684", image_url: "" },
+  { name: "منا محمد الحسیني", access_code: "M685", image_url: "" },
+  { name: "منار ابراھیم شعبان", access_code: "M686", image_url: "" },
+  { name: "منار الشحات محمود", access_code: "M687", image_url: "" },
+  { name: "منار رضا محمود", access_code: "M688", image_url: "" },
+  { name: "منار عصام", access_code: "M689", image_url: "" },
+  { name: "منار فرج ربیع السید", access_code: "M690", image_url: "" },
+  { name: "منار محمد سلیمان محمد", access_code: "M691", image_url: "" },
+  { name: "منار محمد عبدالسلام", access_code: "M692", image_url: "" },
+  { name: "منار محمود حسن حسن", access_code: "M693", image_url: "" },
+  { name: "منة أحمد ماھر المتولي", access_code: "M694", image_url: "" },
+  { name: "منة اللھ اشرف ابراھیم", access_code: "M695", image_url: "" },
+  { name: "منة اللھ حسن نعمان", access_code: "M696", image_url: "" },
+  { name: "منة اللھ عطیھ عبد الفتاح", access_code: "M697", image_url: "" },
+  { name: "منة اللھ محمد أحمد", access_code: "M698", image_url: "" },
+  { name: "منة اللھ محمد السید", access_code: "M699", image_url: "" },
+  { name: "منة اللھ منتصر محمد", access_code: "M700", image_url: "" },
+  { name: "منة رجب عبد الجواد", access_code: "M701", image_url: "" },
+  { name: "منةاللھ علاء رضا", access_code: "M702", image_url: "" },
+  { name: "منھ اللھ حسین احمد", access_code: "M703", image_url: "" },
+  { name: "منھ اللھ حماده علي", access_code: "M704", image_url: "" },
+  { name: "منھ اللھ عماد فھیم", access_code: "M705", image_url: "" },
+  { name: "منھ اللھ محمد ابراھیم", access_code: "M706", image_url: "" },
+  { name: "منھ اللھ محمد عبداللھ", access_code: "M707", image_url: "" },
+  { name: "منھ اللھ یاسر مجاھد", access_code: "M708", image_url: "" },
+  { name: "منھ ثروت صدیق محمد", access_code: "M709", image_url: "" },
+  { name: "منھ جمال عبد محمد", access_code: "M710", image_url: "" },
+  { name: "منھ سمیر محمود عبده", access_code: "M711", image_url: "" },
+  { name: "منھ محمد معن محمد", access_code: "M712", image_url: "" },
+  { name: "منھ یسرى عبدالرؤف", access_code: "M713", image_url: "" },
+  { name: "مني أبو فراج محمود", access_code: "M714", image_url: "" },
+  { name: "منى أحمد أحمد عمیره", access_code: "M715", image_url: "" },
+  { name: "منى السید المتولي", access_code: "M716", image_url: "" },
+  { name: "مني السید عبدالرؤوف", access_code: "M717", image_url: "" },
+  { name: "مني السید محمد", access_code: "M718", image_url: "" },
+  { name: "منى رضا حافظ محمد", access_code: "M719", image_url: "" },
+  { name: "منى سبح عمر جعفر", access_code: "M720", image_url: "" },
+  { name: "مھا إیھاب مصطفي", access_code: "M721", image_url: "" },
+  { name: "مھا محمد منصور محمد", access_code: "M722", image_url: "" },
+  { name: "مھند علي محمد محمد", access_code: "M723", image_url: "" },
+  { name: "موده بكر عباس", access_code: "M724", image_url: "" },
+  { name: "مي احمد السید محمد", access_code: "M725", image_url: "" },
+  { name: "مى حسنى محمد", access_code: "M726", image_url: "" },
+  { name: "مي عرفھ عبد المنعم محمد", access_code: "M727", image_url: "" },
+  { name: "مي علي أحمد علي", access_code: "M728", image_url: "" },
+  { name: "مي محمد احمد عوض", access_code: "M729", image_url: "" },
+  { name: "میاده السید المغاوري", access_code: "M730", image_url: "" },
+  { name: "میار حسن المتولي", access_code: "M731", image_url: "" },
+  { name: "میار عاطف عبدالخالق", access_code: "M732", image_url: "" },
+  { name: "میار عبدالناصر أمین", access_code: "M733", image_url: "" },
+  { name: "میار عزت ھلال ابو المجد", access_code: "M734", image_url: "" },
+  { name: "میار محمد فاید فاید", access_code: "M735", image_url: "" },
+  { name: "میرنا بھاء الامام", access_code: "M736", image_url: "" },
+  { name: "میرنا عرفھ كمال", access_code: "M737", image_url: "" },
+  { name: "میرنا محمد علي محمد", access_code: "M738", image_url: "" },
+  { name: "نادیة مصطفى محمد", access_code: "N739", image_url: "" },
+  { name: "نادیھ محمد عبدالغني", access_code: "N740", image_url: "" },
+  { name: "نانسي إبراھیم محمد", access_code: "N741", image_url: "" },
+  { name: "نانسي ناجي واصف", access_code: "N742", image_url: "" },
+  { name: "ناھد رضا إبراھیم", access_code: "N743", image_url: "" },
+  { name: "ناھد علي محمد علي", access_code: "N744", image_url: "" },
+  { name: "نبیلھ إیھاب حسن حسن", access_code: "N745", image_url: "" },
+  { name: "نجاة عبدالغني محمد", access_code: "N746", image_url: "" },
+  { name: "نجلاء عبدالعلیم محمد", access_code: "N747", image_url: "" },
+  { name: "نجوي محمد ابراھیم", access_code: "N748", image_url: "" },
+  { name: "ندا رجب فوزي ھلال", access_code: "N749", image_url: "" },
+  { name: "ندا عماد الدین عید سید", access_code: "N750", image_url: "" },
+  { name: "ندا محمد السید صالح", access_code: "N751", image_url: "" },
+  { name: "ندا محمد یوسف محمد", access_code: "N752", image_url: "" },
+  { name: "ندا ھشام ابراھیم شرف", access_code: "N753", image_url: "" },
+  { name: "ندا یاسر علي عبد الحمید", access_code: "N754", image_url: "" },
+  { name: "نداء سامح حلمي عبد الجواد", access_code: "N755", image_url: "" },
+  { name: "ندي ابراھیم السعید", access_code: "N756", image_url: "" },
+  { name: "ندى إبراھیم على عمران", access_code: "N757", image_url: "" },
+  { name: "ندى احمد احمد", access_code: "N758", image_url: "" },
+  { name: "ندي احمد محمد", access_code: "N759", image_url: "" },
+  { name: "ندي اسامھ محمد", access_code: "N760", image_url: "" },
+  { name: "ندي السعید عبد السمیع", access_code: "N761", image_url: "" },
+  { name: "ندي السعید محمود عبد المنعم", access_code: "N762", image_url: "" },
+  { name: "ندي انیس خالد حمزة", access_code: "N763", image_url: "" },
+  { name: "ندي أیمن محمد محمد", access_code: "N764", image_url: "" },
+  { name: "ندي حماده علي", access_code: "N765", image_url: "" },
+  { name: "ندى حمدى مصطفى عبد الرؤوف", access_code: "N766", image_url: "" },
+  { name: "ندى عبدالعزیز أحمد", access_code: "N767", image_url: "" },
+  { name: "ندى عبدالمعطي فرج", access_code: "N768", image_url: "" },
+  { name: "ندي علاء فاروق احمد", access_code: "N769", image_url: "" },
+  { name: "ندى على محمد على", access_code: "N770", image_url: "" },
+  { name: "ندى محمد حامد حسن", access_code: "N771", image_url: "" },
+  { name: "ندي محمد محمد فرحات", access_code: "N772", image_url: "" },
+  { name: "ندى منتصر السید عبد العزیز", access_code: "N773", image_url: "" },
+  { name: "ندي وائل رجب ابراھیم", access_code: "N774", image_url: "" },
+  { name: "ندى یاسر محمد احمد", access_code: "N775", image_url: "" },
+  { name: "نرمین ابراھیم محمد", access_code: "N776", image_url: "" },
+  { name: "نرمین السید السید السید", access_code: "N777", image_url: "" },
+  { name: "نرمین سامح اسماعیل", access_code: "N778", image_url: "" },
+  { name: "نرمین محمد عزت السید", access_code: "N779", image_url: "" },
+  { name: "نزیھ محمد یحیى محمد", access_code: "N780", image_url: "" },
+  { name: "نسمة خالد الشبراوي", access_code: "N781", image_url: "" },
+  { name: "نسمھ المنشاوي محمود", access_code: "N782", image_url: "" },
+  { name: "نسمھ محمد السید محمد", access_code: "N783", image_url: "" },
+  { name: "نعمات محمود محمد", access_code: "N784", image_url: "" },
+  { name: "نعمھ احمد السعید محمد", access_code: "N785", image_url: "" },
+  { name: "نھلھ نشأت عطا محمد", access_code: "N786", image_url: "" },
+  { name: "نھى اسماعیل ابراھیم", access_code: "N787", image_url: "" },
+  { name: "نھى بشیر محمد صلاح", access_code: "N788", image_url: "" },
+  { name: "نور عبد العظیم عوض", access_code: "N789", image_url: "" },
+  { name: "نور كامل عبده علي", access_code: "N790", image_url: "" },
+  { name: "نورا ابراھیم محمد محمد", access_code: "N791", image_url: "" },
+  { name: "نورا ثروت رجب محمد", access_code: "N792", image_url: "" },
+  { name: "نورا حجازي ھادي", access_code: "N793", image_url: "" },
+  { name: "نورا رضا علي", access_code: "N794", image_url: "" },
+  { name: "نورا فؤاد عوض فؤاد", access_code: "N795", image_url: "" },
+  { name: "نورا كامل یونس محمد", access_code: "N796", image_url: "" },
+  { name: "نورا ولید محمد عوض", access_code: "N797", image_url: "" },
+  { name: "نورا یحیى عبد العزیز", access_code: "N798", image_url: "" },
+  { name: "نوره محمد شوقي محمد", access_code: "N799", image_url: "" },
+  { name: "نورھان ابراھیم محمد", access_code: "N800", image_url: "" },
+  { name: "نورھان أحمد عوضین", access_code: "N801", image_url: "" },
+  { name: "نورھان أحمد محمد", access_code: "N802", image_url: "" },
+  { name: "نورھان حاتم عبدالقادر", access_code: "N803", image_url: "" },
+  { name: "نورھان حمدى توفیق", access_code: "N804", image_url: "" },
+  { name: "نورھان رضا العدل", access_code: "N805", image_url: "" },
+  { name: "نورھان سرور ابو زید", access_code: "N806", image_url: "" },
+  { name: "نورھان شاكر محمد", access_code: "N807", image_url: "" },
+  { name: "نورھان فتحي عبده", access_code: "N808", image_url: "" },
+  { name: "نورھان محمد احمد", access_code: "N809", image_url: "" },
+  { name: "نورھان محمد الشبراوى", access_code: "N810", image_url: "" },
+  { name: "نورھان محمد المتولي", access_code: "N811", image_url: "" },
+  { name: "نورھان مسعد عبد الماجد", access_code: "N812", image_url: "" },
+  { name: "نورھان ھاني السید", access_code: "N813", image_url: "" },
+  { name: "نیرة محمد عبد الفتاح", access_code: "N814", image_url: "" },
+  { name: "نیره احمد عبد المقصود", access_code: "N815", image_url: "" },
+  { name: "نیره السید عبد الرحمن", access_code: "N816", image_url: "" },
+  { name: "نیره حمدي علي أصلان", access_code: "N817", image_url: "" },
+  { name: "نیره محمد محمد السید", access_code: "N818", image_url: "" },
+  { name: "نیره محمود جمعھ", access_code: "N819", image_url: "" },
+  { name: "نیره مصطفى فتحي", access_code: "N820", image_url: "" },
+  { name: "نیره نصر محمد", access_code: "N821", image_url: "" },
+  { name: "نیفین عماد على", access_code: "N822", image_url: "" },
+  { name: "ھاجر احمد عبد العال", access_code: "H823", image_url: "" },
+  { name: "ھاجر السید السید مطر", access_code: "H824", image_url: "" },
+  { name: "ھاجر السید شاكر السید", access_code: "H825", image_url: "" },
+  { name: "ھاجر بلال شندي محمد", access_code: "H826", image_url: "" },
+  { name: "ھاجر حاتم حسین", access_code: "H827", image_url: "" },
+  { name: "ھاجر حسن محمود", access_code: "H828", image_url: "" },
+  { name: "ھاجر حسین فاروق ابو الفتوح", access_code: "H829", image_url: "" },
+  { name: "ھاجر طارق موسى", access_code: "H830", image_url: "" },
+  { name: "ھاجر عبد الجواد جمعھ", access_code: "H831", image_url: "" },
+  { name: "ھاجر عبد اللطیف محمد", access_code: "H832", image_url: "" },
+  { name: "ھاجر عثمان غریب على", access_code: "H833", image_url: "" },
+  { name: "ھاجر عوض حافظ", access_code: "H834", image_url: "" },
+  { name: "ھاجر محمد السعید", access_code: "H835", image_url: "" },
+  { name: "ھاجر محمد رفعت محمد", access_code: "H836", image_url: "" },
+  { name: "ھاجر محي الدین عبد القادر", access_code: "H837", image_url: "" },
+  { name: "ھاجر ھاني كمال محمد", access_code: "H838", image_url: "" },
+  { name: "ھالھ عطیھ عبدالعاطي", access_code: "H839", image_url: "" },
+  { name: "ھانم محمد محمد شحاتھ", access_code: "H840", image_url: "" },
+  { name: "ھایدي محمد احمد حسین", access_code: "H841", image_url: "" },
+  { name: "ھایدي وسامي إبراھیم", access_code: "H842", image_url: "" },
+  { name: "ھبة عبدالقادر", access_code: "H843", image_url: "" },
+  { name: "ھبھ أحمد عثمان", access_code: "H844", image_url: "" },
+  { name: "ھبھ شعبان محمد شبانھ", access_code: "H845", image_url: "" },
+  { name: "ھبھ عبدالغني السید", access_code: "H846", image_url: "" },
+  { name: "ھبھ عوض المنشاوي", access_code: "H847", image_url: "" },
+  { name: "ھبھ فتحي محمد عبد العزیز", access_code: "H848", image_url: "" },
+  { name: "ھدایا المتولي حسن", access_code: "H849", image_url: "" },
+  { name: "ھدى الرحمن خالد احمد", access_code: "H850", image_url: "" },
+  { name: "ھدي المرسي محمود", access_code: "H851", image_url: "" },
+  { name: "ھدى محمد الشربیني", access_code: "H852", image_url: "" },
+  { name: "ھدي منتصر عبد الھادي", access_code: "H853", image_url: "" },
+  { name: "ھدي نصر الدین", access_code: "H854", image_url: "" },
+  { name: "ھدي ھاني عزت علي", access_code: "H855", image_url: "" },
+  { name: "ھدیر العربى السید السید", access_code: "H856", image_url: "" },
+  { name: "ھدیر عبداللھ احمد", access_code: "H857", image_url: "" },
+  { name: "ھدیر محمد محمد طاھر", access_code: "H858", image_url: "" },
+  { name: "ھدیر یاسر حسن", access_code: "H859", image_url: "" },
+  { name: "ھمت محمد مصطفي", access_code: "H860", image_url: "" },
+  { name: "ھنا محمد حسن محمد", access_code: "H861", image_url: "" },
+  { name: "ھناء خالد احمد", access_code: "H862", image_url: "" },
+  { name: "ھناء عامر یوسف نصر", access_code: "H863", image_url: "" },
+  { name: "ھند محمد محمد محمد", access_code: "H864", image_url: "" },
+  { name: "وسام عبداللھ محمد", access_code: "W865", image_url: "" },
+  { name: "وفاء أشرف محمد علي", access_code: "W866", image_url: "" },
+  { name: "وفاء السعید مالك عبد المقصود", access_code: "W867", image_url: "" },
+  { name: "وفاء علاء الاتربي محمد", access_code: "W868", image_url: "" },
+  { name: "وفاء محمد محمود عبد المطلب", access_code: "W869", image_url: "" },
+  { name: "ولاء عطا عبدالرازق", access_code: "W870", image_url: "" },
+  { name: "ولاء ھشام إبراھیم أحمد", access_code: "W871", image_url: "" },
+  { name: "ولاء یحي عبد الجواد", access_code: "W872", image_url: "" },
+  { name: "یارا اشرف كمال محمود", access_code: "Y873", image_url: "" },
+  { name: "یارا امجد عاشور الامام", access_code: "Y874", image_url: "" },
+  { name: "یارا عبدالغني محمد", access_code: "Y875", image_url: "" },
+  { name: "یارا یاسر قاسم السید", access_code: "Y876", image_url: "" },
+  { name: "یاسمین احمد محمد", access_code: "Y877", image_url: "" },
+  { name: "یاسمین اشرف حسن", access_code: "Y878", image_url: "" },
+  { name: "یاسمین المتولى محمود", access_code: "Y879", image_url: "" },
+  { name: "یاسمین حامد محمد", access_code: "Y880", image_url: "" },
+  { name: "یاسمین رضا علي", access_code: "Y881", image_url: "" },
+  { name: "یاسمین عادل ابراھیم", access_code: "Y882", image_url: "" },
+  { name: "یاسمین عبدالكریم", access_code: "Y883", image_url: "" },
+  { name: "یاسمین عماد حمدى", access_code: "Y884", image_url: "" },
+  { name: "یاسمین فایز محمود علي", access_code: "Y885", image_url: "" },
+  { name: "یاسمین محسن احمد", access_code: "Y886", image_url: "" },
+  { name: "یاسمین محمد النحاس", access_code: "Y887", image_url: "" },
+  { name: "یاسمین محمد محي الدین", access_code: "Y888", image_url: "" },
+  { name: "یاسمین مصطفى حامد", access_code: "Y889", image_url: "" },
+  { name: "یاسمین ھیثم المتولي", access_code: "Y890", image_url: "" },
+  { name: "یاسمین وائل عبده", access_code: "Y891", image_url: "" },
+  { name: "یاسمین یحي ابوالحسن", access_code: "Y892", image_url: "" },
+  { name: "یاقوت نسیم محمد", access_code: "Y893", image_url: "" },
+  { name: "یمنى ظریف المحمودى", access_code: "Y894", image_url: "" },
+  { name: "یمني محمد السعید", access_code: "Y895", image_url: "" },
+  { name: "یمنى مصباح فرج", access_code: "Y896", image_url: "" },
+  { name: "یوسف احمد سعید", access_code: "Y897", image_url: "" },
+  { name: "یوسف محمد علي علي", access_code: "Y898", image_url: "" },
+  { name: "یوسف محمد محمد", access_code: "Y899", image_url: "" },
+  { name: "یوسف نصر السید محمد", access_code: "Y900", image_url: "" },
+  { name: "Abdelrahman Khaled Mahmoud", access_code: "A901", image_url: "" },
+  { name: "Hanan Awadallah Elshshtawy", access_code: "H902", image_url: "" },
+];
 
-const IS_CONFIGURED = !SUPABASE_URL.includes('YOUR_');
+/* ══════════ LOCAL STORAGE KEY ══════════ */
+const STORE_KEY = 'legacyWall_messages_v1';
+const AUTH_KEY  = 'legacyWall_auth_v1';
 
-/* ── Supabase thin client ─────────────────────────────────── */
-const sb = {
-  headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
-  async get(table, params='') {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, { headers: this.headers });
-    if (!r.ok) throw new Error(await r.text());
-    return r.json();
-  },
-  async post(table, body) {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, { method:'POST', headers: this.headers, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error(await r.text());
-    return r.json();
-  },
-  async patch(table, body, params) {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, { method:'PATCH', headers: this.headers, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error(await r.text());
-    const t = await r.text();
-    if (!t) return null;
-    try { return JSON.parse(t); } catch { return t; }
-  }
-};
+/* ══════════ HELPERS ══════════ */
+function getMessages() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { return []; }
+}
+function saveMessages(msgs) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(msgs));
+}
+function getAuth() {
+  try { return JSON.parse(localStorage.getItem(AUTH_KEY) || '{}'); } catch { return {}; }
+}
+function saveAuth(auth) {
+  localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+}
 
-/* ── Content filter ───────────────────────────────────────── */
-const BAD = new Set(['hate','stupid','idiot','loser','ugly','dumb','trash','weskh','wehesh','khara','ta7an','manyak','sharmouta']);
+/* ══════════ FIND STUDENT ══════════ */
+function findByCode(code) {
+  return STUDENTS_DB.find(s => s.access_code.toUpperCase() === code.toUpperCase()) || null;
+}
+function searchStudents(q) {
+  if (!q || q.length < 2) return [];
+  const lower = q.toLowerCase();
+  return STUDENTS_DB.filter(s => s.name.toLowerCase().includes(lower) || s.access_code.toLowerCase().includes(lower)).slice(0, 10);
+}
+
+/* ══════════ AVATAR ══════════ */
+function avatarSvg(name) {
+  const init = name.split(' ').map(w=>w[0]).join('').slice(0,2);
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#9dc4b0"/><text x="40" y="52" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="24" fill="white">${init}</text></svg>`)}`;
+}
+
+/* ══════════ CONTENT FILTER ══════════ */
+const BAD = new Set(['hate','stupid','idiot','loser','ugly','dumb','trash','weskh','wehesh','khara','ta7an','manyak','sharmouta','kalb','ibn el']);
 function isClean(txt) {
   const w = txt.toLowerCase();
   for (const b of BAD) if (new RegExp(`\\b${b}\\b`).test(w)) return false;
   return true;
 }
 
-/* ── Emoji strip ──────────────────────────────────────────── */
+/* ══════════ EMOJI STRIP ══════════ */
 const EMOJIS = ['💚','🎓','✨','🔥','🌿','🤝','❤️','😂','🙏','🏆','🌟','🫶'];
 document.getElementById('emoji-strip').innerHTML =
-  EMOJIS.map(e => `<button class="emoji-btn" onclick="addEmoji('${e}')" type="button">${e}</button>`).join('');
-
+  EMOJIS.map(e=>`<button class="emoji-btn" onclick="addEmoji('${e}')" type="button">${e}</button>`).join('');
 function addEmoji(e) {
-  const ta = document.getElementById('msg-content');
-  const p  = ta.selectionStart, v = ta.value;
-  ta.value = v.slice(0,p)+e+v.slice(p);
+  const ta=document.getElementById('msg-content');
+  const p=ta.selectionStart,v=ta.value;
+  ta.value=v.slice(0,p)+e+v.slice(p);
   ta.dispatchEvent(new Event('input'));
-  ta.focus(); ta.selectionStart = ta.selectionEnd = p+e.length;
+  ta.focus();ta.selectionStart=ta.selectionEnd=p+e.length;
 }
 
-/* ── Char counter ─────────────────────────────────────────── */
-document.getElementById('msg-content').addEventListener('input', function() {
-  const n = this.value.length;
-  const el = document.getElementById('char-count');
-  el.textContent = `${n} / 1000`;
-  el.classList.toggle('warn', n > 850);
+/* ══════════ CHAR COUNT ══════════ */
+document.getElementById('msg-content').addEventListener('input',function(){
+  const n=this.value.length;
+  const el=document.getElementById('char-count');
+  el.textContent=`${n} / 1000`;
+  el.classList.toggle('warn',n>850);
 });
 
-/* ── Page router ──────────────────────────────────────────── */
-let currentPage = 'home';
-function showPage(name) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const el = document.getElementById(`page-${name}`);
-  if (el) el.classList.add('active');
-  currentPage = name;
+/* ══════════ PAGE ROUTER ══════════ */
+let currentPage='home';
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(`page-${name}`);
+  if(el) el.classList.add('active');
+  currentPage=name;
   window.scrollTo(0,0);
 }
 
-/* ── Setup banner ─────────────────────────────────────────── */
-if (!IS_CONFIGURED) document.getElementById('setup-banner').classList.add('show');
-
-/* ── Loading screen ───────────────────────────────────────── */
-window.addEventListener('load', () => {
+/* ══════════ LOADING ══════════ */
+window.addEventListener('load',()=>{
   showPage('home');
-  setTimeout(() => {
-    const ld = document.getElementById('loading');
+  setTimeout(()=>{
+    const ld=document.getElementById('loading');
     ld.classList.add('fade');
-    setTimeout(() => ld.remove(), 400);
-  }, 600);
+    setTimeout(()=>ld.remove(),400);
+  },400);
+  const params=new URLSearchParams(location.search);
+  const code=params.get('code')||params.get('write');
+  const wall=params.get('wall');
+  if(wall){document.getElementById('wall-code-input').value=wall;setTimeout(confirmWallCode,700);}
+  else if(code){setTimeout(()=>openWritePage(code),700);}
 });
 
-/* ══════════════════════════════════════════════════════════════
-   SEARCH
-══════════════════════════════════════════════════════════════ */
+/* ══════════ SEARCH ══════════ */
 let debounce;
-document.getElementById('search-input').addEventListener('input', function() {
+document.getElementById('search-input').addEventListener('input',function(){
   clearTimeout(debounce);
-  const q = this.value.trim();
-  const el = document.getElementById('search-results');
-  if (q.length < 2) { el.innerHTML = ''; return; }
-  el.innerHTML = '<div class="skel"></div>';
-  debounce = setTimeout(() => fetchStudents(q), 300);
+  const q=this.value.trim();
+  const el=document.getElementById('search-results');
+  if(q.length<2){el.innerHTML='';return;}
+  el.innerHTML='<div class="skel"></div>';
+  debounce=setTimeout(()=>{
+    const results=searchStudents(q);
+    if(!results.length){el.innerHTML='<p class="no-results">لا يوجد نتائج 🤔</p>';return;}
+    el.innerHTML=results.map((s,i)=>resultHTML(s,i)).join('');
+  },250);
 });
 
-async function fetchStudents(q) {
-  const el = document.getElementById('search-results');
-  if (!IS_CONFIGURED) {
-    el.innerHTML = demoStudents(q);
-    return;
-  }
-  try {
-    const data = await sb.get('students', `name=ilike.*${encodeURIComponent(q)}*&select=name,access_code,image_url&limit=10`);
-    if (!data.length) { el.innerHTML = '<p class="no-results">No classmates found 🤔</p>'; return; }
-    el.innerHTML = data.map((s,i) => resultHTML(s,i)).join('');
-  } catch (err) {
-    const msg = (err && err.message) ? err.message : String(err);
-    el.innerHTML = `<p class="no-results">Connection error. ${escHtml(msg)}</p>`;
-  }
-}
-
-function demoStudents(q) {
-  const demo = [
-    {name:'Ahmed Hassan',access_code:'K101',image_url:''},
-    {name:'Sara Mohamed',access_code:'Z205',image_url:''},
-    {name:'Omar Khaled', access_code:'M312',image_url:''},
-    {name:'Nour Youssef',access_code:'F419',image_url:''},
-    {name:'Layla Ibrahim',access_code:'B520',image_url:''},
-  ].filter(s => s.name.toLowerCase().includes(q.toLowerCase()));
-  if (!demo.length) return '<p class="no-results">No classmates found 🤔</p>';
-  return demo.map((s,i) => resultHTML(s,i)).join('');
-}
-
-function resultHTML(s, i) {
-  const av = s.image_url || avatarSvg(s.name);
+function resultHTML(s,i){
+  const av=s.image_url||avatarSvg(s.name);
   return `<a class="result-item" href="#" onclick="openWritePage('${s.access_code}');return false;" style="animation-delay:${i*0.05}s">
     <img class="result-avatar" src="${av}" alt="${s.name}" onerror="this.src='${avatarSvg(s.name)}'"/>
-    <div><div class="result-name">${s.name}</div><div class="result-code">Code: ${s.access_code}</div></div>
-    <span class="result-arrow">→</span>
+    <div><div class="result-name">${s.name}</div><div class="result-code">كود: ${s.access_code}</div></div>
+    <span class="result-arrow">←</span>
   </a>`;
 }
 
-function avatarSvg(name) {
-  const init = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#9dc4b0"/><text x="40" y="52" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="28" fill="white">${init}</text></svg>`)}`;
-}
-
-/* ── Go by code ───────────────────────────────────────────── */
-async function goByCode() {
-  const code  = document.getElementById('code-input').value.trim().toUpperCase();
-  const errEl = document.getElementById('code-error');
+/* ══════════ GO BY CODE ══════════ */
+async function goByCode(){
+  const code=document.getElementById('code-input').value.trim().toUpperCase();
+  const errEl=document.getElementById('code-error');
   errEl.classList.remove('show');
-  if (!code) { showAlert(errEl, 'Please enter a code.'); return; }
+  if(!code){showAlert(errEl,'أدخل الكود من فضلك.');return;}
   await openWritePage(code);
 }
-document.getElementById('code-input').addEventListener('keydown', e => { if (e.key==='Enter') goByCode(); });
+document.getElementById('code-input').addEventListener('keydown',e=>{if(e.key==='Enter')goByCode();});
 
-/* ══════════════════════════════════════════════════════════════
-   WRITE PAGE
-══════════════════════════════════════════════════════════════ */
-let currentStudent = null;
-
-async function openWritePage(code) {
-  const errEl = document.getElementById('code-error');
+/* ══════════ WRITE PAGE ══════════ */
+let currentStudent=null;
+async function openWritePage(code){
+  const errEl=document.getElementById('code-error');
   errEl.classList.remove('show');
   showLoading(true);
-
-  try {
-    let student;
-    if (!IS_CONFIGURED) {
-      // demo mode
-      const demos = {K101:{name:'Ahmed Hassan',access_code:'K101',image_url:''}, Z205:{name:'Sara Mohamed',access_code:'Z205',image_url:''}, M312:{name:'Omar Khaled',access_code:'M312',image_url:''}, F419:{name:'Nour Youssef',access_code:'F419',image_url:''}, B520:{name:'Layla Ibrahim',access_code:'B520',image_url:''}};
-      student = demos[code.toUpperCase()];
-    } else {
-      const data = await sb.get('students', `access_code=eq.${encodeURIComponent(code)}&select=*&limit=1`);
-      student = data[0];
-    }
-
-    if (!student) { showAlert(errEl, 'Code not found. Double-check with your classmate.'); showLoading(false); return; }
-
-    currentStudent = student;
-    const av = student.image_url || avatarSvg(student.name);
-    document.getElementById('rec-avatar').src = av;
-    document.getElementById('rec-name').textContent = student.name;
-    document.getElementById('private-name').textContent = student.name;
-    document.getElementById('sender-name').value = '';
-    document.getElementById('msg-content').value = '';
-    document.getElementById('char-count').textContent = '0 / 1000';
-    document.getElementById('submit-error').classList.remove('show');
-
-    showLoading(false);
-    showPage('write');
-  } catch (err) {
-    const msg = (err && err.message) ? err.message : String(err);
-    showAlert(errEl, `Connection error. ${msg}`);
-    showLoading(false);
-  }
+  const student=findByCode(code);
+  if(!student){showAlert(errEl,'الكود غير موجود. تأكد من زميلك.');showLoading(false);return;}
+  currentStudent=student;
+  const av=student.image_url||avatarSvg(student.name);
+  document.getElementById('rec-avatar').src=av;
+  document.getElementById('rec-name').textContent=student.name;
+  document.getElementById('private-name').textContent=student.name;
+  document.getElementById('sender-name').value='';
+  document.getElementById('msg-content').value='';
+  document.getElementById('char-count').textContent='0 / 1000';
+  document.getElementById('submit-error').classList.remove('show');
+  showLoading(false);
+  showPage('write');
 }
 
-/* ── Submit message ───────────────────────────────────────── */
-async function submitMessage() {
-  if (!currentStudent) return;
-  const content     = document.getElementById('msg-content').value.trim();
-  const sender_name = document.getElementById('sender-name').value.trim();
-  const errEl       = document.getElementById('submit-error');
-  const btn         = document.getElementById('submit-btn');
-
+async function submitMessage(){
+  if(!currentStudent)return;
+  const content=document.getElementById('msg-content').value.trim();
+  const sender_name=document.getElementById('sender-name').value.trim();
+  const errEl=document.getElementById('submit-error');
+  const btn=document.getElementById('submit-btn');
   errEl.classList.remove('show');
-
-  if (content.length < 5) { showAlert(errEl, 'Please write at least a few words 🙏'); return; }
-  if (!isClean(content))  { showAlert(errEl, 'Your message contains inappropriate language. Please revise it.'); return; }
-
-  btn.disabled = true; btn.textContent = 'Sending…';
-
-  try {
-    if (IS_CONFIGURED) {
-      // Look up student id
-      const [s] = await sb.get('students', `access_code=eq.${encodeURIComponent(currentStudent.access_code)}&select=id&limit=1`);
-      await sb.post('messages', { content, sender_name: sender_name||'Anonymous', recipient_id: s.id });
-    }
-
-    document.getElementById('success-name').textContent = currentStudent.name;
-    btn.disabled = false; btn.textContent = 'Send Memory 💌';
-    showPage('success');
-    launchConfetti();
-  } catch (err) {
-    showAlert(errEl, 'Failed to send. Please try again.');
-    btn.disabled = false; btn.textContent = 'Send Memory 💌';
-  }
+  if(content.length<5){showAlert(errEl,'اكتب رسالة أطول شوية 🙏');return;}
+  if(!isClean(content)){showAlert(errEl,'الرسالة فيها كلام غير لائق. عدّلها من فضلك.');return;}
+  btn.disabled=true;btn.textContent='جاري الإرسال…';
+  // Save to localStorage
+  const msgs=getMessages();
+  msgs.push({
+    recipient_code:currentStudent.access_code,
+    recipient_name:currentStudent.name,
+    content,
+    sender_name:sender_name||'مجهول 🌿',
+    created_at:new Date().toISOString()
+  });
+  saveMessages(msgs);
+  document.getElementById('success-name').textContent=currentStudent.name;
+  btn.disabled=false;btn.textContent='أرسل الذكرى 💌';
+  showPage('success');
+  launchConfetti();
 }
 
-/* ══════════════════════════════════════════════════════════════
-   WALL
-══════════════════════════════════════════════════════════════ */
-let wallPromptVisible = false;
-let pendingWallStudent = null;
+/* ══════════ WALL ══════════ */
+let pendingWallStudent=null;
 
-function goToWall() {
-  document.getElementById('wall-prompt').style.display = 'flex';
-  wallPromptVisible = true;
-  setTimeout(() => document.getElementById('wall-code-input').focus(), 50);
+function goToWall(){
+  document.getElementById('wall-prompt').style.display='flex';
+  setTimeout(()=>document.getElementById('wall-code-input').focus(),50);
 }
-function hideWallPrompt() {
-  document.getElementById('wall-prompt').style.display = 'none';
-  wallPromptVisible = false;
+function hideWallPrompt(){
+  document.getElementById('wall-prompt').style.display='none';
   document.getElementById('wall-code-error').classList.remove('show');
 }
-document.getElementById('wall-code-input').addEventListener('keydown', e => { if (e.key==='Enter') confirmWallCode(); });
+document.getElementById('wall-code-input').addEventListener('keydown',e=>{if(e.key==='Enter')confirmWallCode();});
 
-async function hashWallPassword(plain) {
-  const enc = new TextEncoder().encode(plain);
-  const buf = await crypto.subtle.digest('SHA-256', enc);
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+async function hashPassword(plain){
+  const enc=new TextEncoder().encode(plain);
+  const buf=await crypto.subtle.digest('SHA-256',enc);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 
-function needsWallActivation(s) {
-  if (!s) return true;
-  const act = s.is_activated;
-  const isTrue = act === true || act === 'true' || act === 't' || act === 1;
-  const hash = (s.wall_password_hash && String(s.wall_password_hash).trim()) || '';
-  if (!isTrue) return true;
-  if (!hash) return true;
-  return false;
-}
-
-function closeWallAuthModal() {
+function closeWallAuthModal(){
   document.getElementById('wall-auth-modal').classList.remove('show');
-  pendingWallStudent = null;
+  pendingWallStudent=null;
 }
 
-function openWallAuthGate(student) {
-  if (!IS_CONFIGURED) {
-    loadWallMessagesAndShow(student);
-    return;
-  }
-  pendingWallStudent = student;
-  document.getElementById('wall-auth-activate-error').classList.remove('show');
-  document.getElementById('wall-auth-login-error').classList.remove('show');
-  document.getElementById('wall-new-password').value = '';
-  document.getElementById('wall-new-password-2').value = '';
-  document.getElementById('wall-login-password').value = '';
-
-  const activate = needsWallActivation(student);
-  document.getElementById('wall-auth-activate-panel').style.display = activate ? 'block' : 'none';
-  document.getElementById('wall-auth-login-panel').style.display = activate ? 'none' : 'block';
-  document.getElementById('wall-auth-activate-title').textContent = `أهلاً بك يا ${student.name || ''}`;
-  document.getElementById('wall-auth-login-sub').textContent = `يا ${student.name || 'صديقنا'} — أدخل كلمة السر لعرض رسائلك.`;
-
-  document.getElementById('wall-auth-modal').classList.add('show');
-  setTimeout(() => {
-    if (activate) document.getElementById('wall-new-password').focus();
-    else document.getElementById('wall-login-password').focus();
-  }, 50);
-}
-
-async function loadWallMessagesAndShow(student) {
-  showLoading(true);
-  try {
-    let messages;
-    if (!IS_CONFIGURED) {
-      messages = [
-        { content:'You are literally the funniest person in our class, never change! 😂', sender_name:'Ahmed', created_at: new Date().toISOString() },
-        { content:'Thank you for always being there during exam season. True friend 🙏', sender_name:'Sara',  created_at: new Date().toISOString() },
-      ];
-    } else {
-      messages = await sb.get('messages', `recipient_id=eq.${student.id}&order=created_at.desc&select=*`);
-    }
-
-    const av = student.image_url || avatarSvg(student.name);
-    document.getElementById('wall-avatar').src = av;
-    document.getElementById('wall-name').textContent = student.name;
-    document.getElementById('stat-total').textContent = messages.length;
-    document.getElementById('stat-named').textContent = messages.filter(m => m.sender_name && m.sender_name !== 'Anonymous').length;
-
-    const wallEl = document.getElementById('wall-messages');
-    const lblEl  = document.getElementById('wall-section-label');
-
-    if (messages.length === 0) {
-      lblEl.textContent = '';
-      wallEl.innerHTML = `<div class="empty-state"><div class="empty-icon">🌱</div><h3>No memories yet</h3><p>Share your code so classmates can leave you messages.</p></div>`;
-    } else {
-      lblEl.textContent = `💌 Your memories (${messages.length})`;
-      wallEl.innerHTML = messages.map((m,i) => `
-        <div class="msg-card" style="animation-delay:${i*0.06}s">
-          <div class="msg-header">
-            <span class="msg-sender">${m.sender_name || 'Anonymous 🌿'}</span>
-            <span class="msg-time">${formatDate(m.created_at)}</span>
-          </div>
-          <div class="msg-body">${escHtml(m.content)}</div>
-        </div>`).join('');
-    }
-
-    currentStudent = student;
-    showLoading(false);
-    showPage('wall');
-  } catch (err) {
-    showLoading(false);
-    const msg = (err && err.message) ? err.message : String(err);
-    alert(`Error loading wall. ${msg}`);
-  }
-}
-
-async function confirmWallCode() {
-  const code  = document.getElementById('wall-code-input').value.trim().toUpperCase();
-  const errEl = document.getElementById('wall-code-error');
+async function confirmWallCode(){
+  const code=document.getElementById('wall-code-input').value.trim().toUpperCase();
+  const errEl=document.getElementById('wall-code-error');
   errEl.classList.remove('show');
-  if (!code) { showAlert(errEl,'Enter your code.'); return; }
-
+  if(!code){showAlert(errEl,'أدخل كودك.');return;}
+  const student=findByCode(code);
+  if(!student){showAlert(errEl,'الكود غير موجود.');return;}
   hideWallPrompt();
-  showLoading(true);
-
-  try {
-    if (!IS_CONFIGURED) {
-      const student = { id:1, name:'Demo Student', access_code:code, image_url:'' };
-      showLoading(false);
-      await loadWallMessagesAndShow(student);
-      return;
-    }
-
-    const data = await sb.get('students', `access_code=eq.${encodeURIComponent(code)}&select=id,name,access_code,image_url,is_activated,wall_password_hash&limit=1`);
-    const s = data[0];
-    if (!s) {
-      showLoading(false);
-      showAlert(document.getElementById('code-error'),'Code not found.');
-      showPage('home');
-      return;
-    }
-    showLoading(false);
-    openWallAuthGate(s);
-  } catch (err) {
-    showLoading(false);
-    const msg = (err && err.message) ? err.message : String(err);
-    alert(`Error loading wall. ${msg}`);
+  pendingWallStudent=student;
+  // Check if activated
+  const auth=getAuth();
+  const userAuth=auth[code];
+  if(!userAuth||!userAuth.hash){
+    // First time - activate
+    document.getElementById('wall-auth-activate-panel').style.display='block';
+    document.getElementById('wall-auth-login-panel').style.display='none';
+    document.getElementById('wall-auth-activate-title').textContent=`أهلاً بك يا ${student.name}`;
+    document.getElementById('wall-auth-activate-error').classList.remove('show');
+    document.getElementById('wall-new-password').value='';
+    document.getElementById('wall-new-password-2').value='';
+    document.getElementById('wall-auth-modal').classList.add('show');
+    setTimeout(()=>document.getElementById('wall-new-password').focus(),50);
+  } else {
+    // Login
+    document.getElementById('wall-auth-activate-panel').style.display='none';
+    document.getElementById('wall-auth-login-panel').style.display='block';
+    document.getElementById('wall-auth-login-sub').textContent=`يا ${student.name} — أدخل كلمة السر.`;
+    document.getElementById('wall-auth-login-error').classList.remove('show');
+    document.getElementById('wall-login-password').value='';
+    document.getElementById('wall-auth-modal').classList.add('show');
+    setTimeout(()=>document.getElementById('wall-login-password').focus(),50);
   }
 }
 
-async function submitWallActivate() {
-  const errEl = document.getElementById('wall-auth-activate-error');
+async function submitWallActivate(){
+  const errEl=document.getElementById('wall-auth-activate-error');
   errEl.classList.remove('show');
-  const p1 = document.getElementById('wall-new-password').value;
-  const p2 = document.getElementById('wall-new-password-2').value;
-  if (p1.length < 6) { showAlert(errEl, 'كلمة السر يجب أن لا تقل عن 6 أحرف.'); return; }
-  if (p1 !== p2) { showAlert(errEl, 'كلمتا السر غير متطابقتين.'); return; }
-  if (!pendingWallStudent) return;
-
+  const p1=document.getElementById('wall-new-password').value;
+  const p2=document.getElementById('wall-new-password-2').value;
+  if(p1.length<6){showAlert(errEl,'كلمة السر يجب أن تكون 6 أحرف على الأقل.');return;}
+  if(p1!==p2){showAlert(errEl,'كلمتا السر غير متطابقتين.');return;}
+  if(!pendingWallStudent)return;
   showLoading(true);
-  try {
-    const hash = await hashWallPassword(p1);
-    await sb.patch('students', { wall_password_hash: hash, is_activated: true }, `id=eq.${pendingWallStudent.id}`);
-    document.getElementById('wall-auth-modal').classList.remove('show');
-    pendingWallStudent.wall_password_hash = hash;
-    pendingWallStudent.is_activated = true;
-    const st = pendingWallStudent;
-    pendingWallStudent = null;
-    await loadWallMessagesAndShow(st);
-  } catch (e) {
-    showLoading(false);
-    showAlert(errEl, `تعذر الحفظ. ${(e && e.message) ? e.message : e}`);
-  }
+  const hash=await hashPassword(p1);
+  const auth=getAuth();
+  auth[pendingWallStudent.access_code]={hash};
+  saveAuth(auth);
+  document.getElementById('wall-auth-modal').classList.remove('show');
+  const st=pendingWallStudent;pendingWallStudent=null;
+  loadWallAndShow(st);
 }
 
-async function submitWallLogin() {
-  const errEl = document.getElementById('wall-auth-login-error');
+async function submitWallLogin(){
+  const errEl=document.getElementById('wall-auth-login-error');
   errEl.classList.remove('show');
-  const p = document.getElementById('wall-login-password').value;
-  if (!p) { showAlert(errEl, 'أدخل كلمة السر.'); return; }
-  if (!pendingWallStudent) return;
-
+  const p=document.getElementById('wall-login-password').value;
+  if(!p){showAlert(errEl,'أدخل كلمة السر.');return;}
+  if(!pendingWallStudent)return;
   showLoading(true);
-  try {
-    const hash = await hashWallPassword(p);
-    const stored = (pendingWallStudent.wall_password_hash || '').toLowerCase();
-    if (hash.toLowerCase() !== stored) {
-      showLoading(false);
-      showAlert(errEl, 'كلمة السر غير صحيحة.');
-      return;
-    }
-    document.getElementById('wall-auth-modal').classList.remove('show');
-    const st = pendingWallStudent;
-    pendingWallStudent = null;
-    await loadWallMessagesAndShow(st);
-  } catch (e) {
-    showLoading(false);
-    showAlert(errEl, `خطأ. ${(e && e.message) ? e.message : e}`);
-  }
+  const hash=await hashPassword(p);
+  const auth=getAuth();
+  const stored=(auth[pendingWallStudent.access_code]?.hash||'').toLowerCase();
+  if(hash.toLowerCase()!==stored){showLoading(false);showAlert(errEl,'كلمة السر غلط.');return;}
+  document.getElementById('wall-auth-modal').classList.remove('show');
+  const st=pendingWallStudent;pendingWallStudent=null;
+  loadWallAndShow(st);
 }
 
-document.getElementById('wall-new-password').addEventListener('keydown', e => { if (e.key === 'Enter') submitWallActivate(); });
-document.getElementById('wall-new-password-2').addEventListener('keydown', e => { if (e.key === 'Enter') submitWallActivate(); });
-document.getElementById('wall-login-password').addEventListener('keydown', e => { if (e.key === 'Enter') submitWallLogin(); });
-function copyMyLink() {
-  if (!currentStudent) return;
-  const url = `${location.href.split('?')[0]}?code=${currentStudent.access_code}`;
-  navigator.clipboard.writeText(url).then(() => {
-    const fb = document.getElementById('copy-feedback');
-    fb.textContent = 'Copied! Share it with your class 🎉';
-    setTimeout(()=>fb.textContent='', 3000);
+document.getElementById('wall-new-password').addEventListener('keydown',e=>{if(e.key==='Enter')submitWallActivate();});
+document.getElementById('wall-new-password-2').addEventListener('keydown',e=>{if(e.key==='Enter')submitWallActivate();});
+document.getElementById('wall-login-password').addEventListener('keydown',e=>{if(e.key==='Enter')submitWallLogin();});
+
+function loadWallAndShow(student){
+  const allMsgs=getMessages();
+  const messages=allMsgs.filter(m=>m.recipient_code===student.access_code);
+  const av=student.image_url||avatarSvg(student.name);
+  document.getElementById('wall-avatar').src=av;
+  document.getElementById('wall-name').textContent=student.name;
+  document.getElementById('stat-total').textContent=messages.length;
+  document.getElementById('stat-named').textContent=messages.filter(m=>m.sender_name&&m.sender_name!=='مجهول 🌿').length;
+  const wallEl=document.getElementById('wall-messages');
+  const lblEl=document.getElementById('wall-section-label');
+  if(!messages.length){
+    lblEl.textContent='';
+    wallEl.innerHTML=`<div class="empty-state"><div class="empty-icon">🌱</div><h3>لا توجد ذكريات بعد</h3><p>شارك كودك مع زملائك عشان يكتبوا لك.</p></div>`;
+  } else {
+    lblEl.textContent=`💌 ذكرياتك (${messages.length})`;
+    wallEl.innerHTML=messages.map((m,i)=>`
+      <div class="msg-card" style="animation-delay:${i*0.06}s">
+        <div class="msg-header">
+          <span class="msg-sender">${escHtml(m.sender_name||'مجهول 🌿')}</span>
+          <span class="msg-time">${formatDate(m.created_at)}</span>
+        </div>
+        <div class="msg-body">${escHtml(m.content)}</div>
+      </div>`).join('');
+  }
+  currentStudent=student;
+  showLoading(false);
+  showPage('wall');
+}
+
+function copyMyLink(){
+  if(!currentStudent)return;
+  const url=`${location.href.split('?')[0]}?code=${currentStudent.access_code}`;
+  navigator.clipboard.writeText(url).then(()=>{
+    const fb=document.getElementById('copy-feedback');
+    fb.textContent='تم النسخ! شاركه مع زملائك 🎉';
+    setTimeout(()=>fb.textContent='',3000);
   });
 }
 
-/* ══════════════════════════════════════════════════════════════
-   DEEP LINK  — ?code=K101  or  ?wall=K101
-══════════════════════════════════════════════════════════════ */
-window.addEventListener('load', () => {
-  const params = new URLSearchParams(location.search);
-  const code = params.get('code') || params.get('write');
-  const wall = params.get('wall');
-  if (wall) {
-    document.getElementById('wall-code-input').value = wall;
-    setTimeout(confirmWallCode, 700);
-  } else if (code) {
-    setTimeout(() => openWritePage(code), 700);
-  }
-});
-
-/* ══════════════════════════════════════════════════════════════
-   CONFETTI
-══════════════════════════════════════════════════════════════ */
-function launchConfetti() {
-  const canvas = document.getElementById('confetti-canvas');
-  const ctx    = canvas.getContext('2d');
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const COLORS = ['#6d9f7f','#5a8fba','#9dc4b0','#a3c4de','#f4c96b','#e88c7d','#c5a8d4'];
-  const pieces = Array.from({length:120}, () => ({
-    x:   Math.random()*canvas.width,
-    y:   -10 - Math.random()*200,
-    r:   4 + Math.random()*6,
-    d:   2.5 + Math.random()*2,
-    c:   COLORS[Math.floor(Math.random()*COLORS.length)],
-    a:   Math.random()*360,
-    spin: (Math.random()-.5)*6
+/* ══════════ CONFETTI ══════════ */
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const COLORS=['#6d9f7f','#5a8fba','#9dc4b0','#a3c4de','#f4c96b','#e88c7d','#c5a8d4'];
+  const pieces=Array.from({length:120},()=>({
+    x:Math.random()*canvas.width,y:-10-Math.random()*200,
+    r:4+Math.random()*6,d:2.5+Math.random()*2,
+    c:COLORS[Math.floor(Math.random()*COLORS.length)],
+    a:Math.random()*360,spin:(Math.random()-.5)*6
   }));
-
-  let frame = 0;
-  function draw() {
+  let frame=0;
+  function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    pieces.forEach(p => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.a * Math.PI/180);
-      ctx.fillStyle = p.c;
-      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.5);
-      ctx.restore();
-      p.y  += p.d;
-      p.a  += p.spin;
-      p.x  += Math.sin(frame/30 + p.d) * 0.8;
+    pieces.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.5);ctx.restore();
+      p.y+=p.d;p.a+=p.spin;p.x+=Math.sin(frame/30+p.d)*0.8;
     });
     frame++;
-    if (frame < 220) requestAnimationFrame(draw);
-    else ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(frame<220)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height);
   }
   draw();
 }
 
-/* ══════════════════════════════════════════════════════════════
-   HELPERS
-══════════════════════════════════════════════════════════════ */
-function showLoading(v) {
-  const old = document.getElementById('loading-overlay');
-  if (v) {
-    if (old) return;
-    const d = document.createElement('div');
-    d.id = 'loading-overlay';
-    d.style.cssText = 'position:fixed;inset:0;z-index:180;background:rgba(248,246,241,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;';
-    d.innerHTML = '<div class="spinner"></div>';
+/* ══════════ HELPERS ══════════ */
+function showLoading(v){
+  const old=document.getElementById('loading-overlay');
+  if(v){
+    if(old)return;
+    const d=document.createElement('div');
+    d.id='loading-overlay';
+    d.style.cssText='position:fixed;inset:0;z-index:180;background:rgba(248,246,241,.75);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;';
+    d.innerHTML='<div class="spinner"></div>';
     document.body.appendChild(d);
-  } else {
-    if (old) old.remove();
-  }
+  } else {if(old)old.remove();}
 }
-
-function showAlert(el, msg) {
-  el.textContent = msg;
-  el.classList.add('show');
+function showAlert(el,msg){el.textContent=msg;el.classList.add('show');}
+function formatDate(iso){
+  if(!iso)return'';
+  return new Date(iso).toLocaleDateString('ar-EG',{month:'short',day:'numeric',year:'numeric'});
 }
-
-function formatDate(iso) {
-  if (!iso) return '';
-  return new Date(iso).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
-}
-
-function escHtml(s) {
+function escHtml(s){
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');
 }
 </script>
-
 </body>
 </html>
